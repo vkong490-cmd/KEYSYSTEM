@@ -701,6 +701,26 @@
             display: block;
             background: #000;
         }
+        .admin-post-card iframe.yt-frame {
+            width: 100%;
+            max-width: 640px;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: block;
+            background: #000;
+        }
+        .admin-post-card iframe.tt-frame {
+            width: 100%;
+            max-width: 360px;
+            height: 560px;
+            border: 0;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: block;
+            background: #000;
+        }
 
         .modal-backdrop {
             position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84);
@@ -1223,7 +1243,7 @@
                         <span>NEW VIDEO Admin — វីដេអូ និងព័ត៌មានថ្មីពី Admin</span>
                     </h3>
                     <div class="section-sub">
-                        រាល់រូបភាព និងវីដេអូដែល Admin (`akbro7282@gmail.com`) បង្ហោះ នឹងបង្ហាញនៅទីនេះឲ្យភ្ញៀវ/អ្នកប្រើប្រាស់ឃើញទាំងអស់។
+                        រាល់វីដេអូ (YouTube, TikTok, .mp4), រូបភាព និងសារដែល Admin (`akbro7282@gmail.com`) បង្ហោះ នឹងបង្ហាញនៅទីនេះឲ្យភ្ញៀវ/អ្នកប្រើប្រាស់ឃើញទាំងអស់។
                     </div>
                     <div id="new-video-admin-feed"></div>
                 </div>
@@ -1307,12 +1327,12 @@
                         <svg class="ico" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
                         <span>Admin Studio — បង្ហោះវីដេអូ ឬប្រកាសព័ត៌មាន (akbro7282@gmail.com)</span>
                     </h3>
-                    <div class="section-sub">រូបភាព និងសារ នឹង sync ទៅគ្រប់ Browser ភ្ញៀវនៅក្នុងម៉ឺនុយ <strong>NEW VIDEO Admin</strong> ស្វ័យប្រវត្តិ (បើមាន Link វីដេអូ .mp4 ក៏អាចដាក់បានដែរ)</div>
+                    <div class="section-sub">គាំទ្រ Link <strong>YouTube</strong>, Link <strong>TikTok</strong>, Link <strong>.mp4</strong>, រូបភាព និងសារ ដើម្បី sync ទៅ <strong>NEW VIDEO Admin</strong> សម្រាប់ភ្ញៀវទាំងអស់</div>
 
                     <div style="display:flex;flex-direction:column;gap:12px;">
                         <input type="text" id="admin-post-title" class="dash-input" placeholder="ចំណងជើងវីដេអូ ឬសារប្រកាស (ឧ. BYPASS UID NEW UPDATE)">
                         <textarea id="admin-post-text" class="dash-input" style="min-height:80px;" placeholder="សរសេរសារ ឬព័ត៌មានដែលចង់បង្ហោះ..."></textarea>
-                        <input type="text" id="admin-video-url" class="dash-input" placeholder="Video Link (.mp4) ជម្រើសបន្ថែម ដើម្បីឲ្យភ្ញៀវមើលឆ្លង Device (Optional)">
+                        <input type="text" id="admin-video-url" class="dash-input" placeholder="ដាក់ Link YouTube / TikTok / .mp4 ដើម្បីឲ្យភ្ញៀវមើលឆ្លង Device (Optional)">
                         <div class="form-grid">
                             <input type="file" id="admin-media-file" accept="video/*,image/*" class="dash-input" onchange="handleAdminMediaSelect(event)">
                             <button type="button" id="publish-admin-btn" class="fire-btn btn-crimson" style="justify-content:center;" onclick="publishAdminPost()">
@@ -2272,7 +2292,7 @@ namespace NitSystemKeyAPI {
         showToast("បានរក្សាទុក Settings ជោគជ័យ!", "ok");
     };
 
-    /* ================= ADMIN STUDIO & NEW VIDEO ADMIN (CROSS-USER SYNC) ================= */
+    /* ================= ADMIN STUDIO & NEW VIDEO ADMIN (YOUTUBE + TIKTOK + MP4) ================= */
     let selectedAdminFile = null;
     let selectedAdminObjectUrl = null;
     let selectedAdminCompressedDataUrl = null;
@@ -2298,6 +2318,23 @@ namespace NitSystemKeyAPI {
             reader.onerror = () => resolve(null);
             reader.readAsDataURL(file);
         });
+    }
+
+    function getYouTubeEmbedUrl(rawUrl) {
+        if (!rawUrl) return null;
+        const match = String(rawUrl).match(
+            /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i
+        );
+        return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    function getTikTokEmbedUrl(rawUrl) {
+        if (!rawUrl) return null;
+        const videoMatch = String(rawUrl).match(/tiktok\.com\/@[^/]+\/video\/(\d+)/i);
+        if (videoMatch) {
+            return `https://www.tiktok.com/embed/v2/${videoMatch[1]}`;
+        }
+        return null;
     }
 
     window.handleAdminMediaSelect = async function(e) {
@@ -2352,7 +2389,7 @@ namespace NitSystemKeyAPI {
         const videoUrl = document.getElementById("admin-video-url").value.trim();
 
         if (!title && !text && !selectedAdminFile && !videoUrl) {
-            return showToast("សូមបញ្ចូលចំណងជើង សារ Link វីដេអូ ឬជ្រើសរើសឯកសារ!", "warn");
+            return showToast("សូមបញ្ចូលចំណងជើង សារ Link YouTube/TikTok ឬជ្រើសរើសឯកសារ!", "warn");
         }
 
         const postId = "post_" + Date.now();
@@ -2442,8 +2479,18 @@ namespace NitSystemKeyAPI {
 
     function buildPostCardHtml(p, canDelete) {
         const src = p.videoUrl || p.mediaUrl || p.mediaData;
+        const ytEmbed = getYouTubeEmbedUrl(src);
+        const ttEmbed = getTikTokEmbedUrl(src);
         let mediaHtml = "";
-        if (src && p.mediaType === "video") {
+
+        if (ytEmbed) {
+            mediaHtml = `<iframe class="yt-frame" src="${ytEmbed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else if (ttEmbed) {
+            mediaHtml = `<iframe class="tt-frame" src="${ttEmbed}" allow="encrypted-media;" allowfullscreen></iframe>
+                         <div style="margin-top:6px;"><a href="${src}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-size:12.5px;font-weight:700;">បើកមើលវីដេអូលើ TikTok ផ្ទាល់ ↗</a></div>`;
+        } else if (src && /tiktok\.com/i.test(src)) {
+            mediaHtml = `<div style="margin-top:10px;"><a href="${src}" target="_blank" rel="noopener noreferrer" class="fire-btn btn-blue btn-sm" style="text-decoration:none;">🎵 បើកមើលវីដេអូ TikTok ↗</a></div>`;
+        } else if (src && (p.mediaType === "video" || /\.(mp4|webm|ogg)(\?|$)/i.test(src))) {
             mediaHtml = `<video src="${src}" controls playsinline></video>`;
         } else if (src) {
             mediaHtml = `<img src="${src}" alt="Admin Media">`;
@@ -2451,7 +2498,7 @@ namespace NitSystemKeyAPI {
             mediaHtml = `<div style="margin-top:8px;font-size:12px;color:var(--accent-orange);">🎬 វីដេអូ៖ ${p.fileName}</div>`;
         }
 
-        const badgeHtml = p.mediaType === "video"
+        const badgeHtml = p.mediaType === "video" || ytEmbed || ttEmbed || (src && /tiktok\.com/i.test(src))
             ? `<span class="badge b-active" style="margin-left:8px;">NEW VIDEO</span>`
             : `<span class="badge b-pending" style="margin-left:8px;">ADMIN POST</span>`;
 
