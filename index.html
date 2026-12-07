@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIT SYSTEM Key - Dashboard</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        :root {
+            --bg-dark: #090306;
+            --panel-bg: #0f060a;
+            --card-bg: #14080e;
+            --surface-2: #1c0b13;
+            --border-subtle: rgba(255, 30, 86, 0.22);
+            --crimson: #ff1e56;
+            --crimson-glow: #ff477e;
+            --accent-blue: #249eff;
+            --accent-green: #26de80;
+            --accent-red: #ff3448;
+            --accent-orange: #ff8824;
+            --text-main: #f5f2f4;
+            --text-muted: #9c8992;
+        }
+
+        body.theme-blue {
+            --bg-dark: #040812;
+            --panel-bg: #070e1f;
+            --card-bg: #0b152b;
+            --surface-2: #112040;
+            --border-subtle: rgba(36, 158, 255, 0.25);
+            --crimson: #249eff;
+            --crimson-glow: #60b8ff;
+            --text-muted: #8ca4c8;
+        }
+        body.theme-purple {
+            --bg-dark: #090412;
+            --panel-bg: #110721;
+            --card-bg: #170b2e;
+            --surface-2: #221142;
+            --border-subtle: rgba(176, 82, 255, 0.26);
+            --crimson: #b052ff;
+            --crimson-glow: #cf8eff;
+            --text-muted: #a691bd;
+        }
+        body.theme-green {
+            --bg-dark: #030d08;
+            --panel-bg: #06170f;
+            --card-bg: #0a2116;
+            --surface-2: #103021;
+            --border-subtle: rgba(38, 222, 128, 0.25);
+            --crimson: #26de80;
+            --crimson-glow: #6ef2ad;
+            --text-muted: #8cb8a2;
+        }
+        body.theme-gold {
+            --bg-dark: #0d0903;
+            --panel-bg: #171005;
+            --card-bg: #211708;
+            --surface-2: #2e200b;
+            --border-subtle: rgba(255, 179, 36, 0.26);
+            --crimson: #ffb324;
+            --crimson-glow: #ffd173;
+            --text-muted: #b8a586;
+        }
+
+        body.light-mode {
+            --bg-dark: #eef2f7;
+            --panel-bg: #ffffff;
+            --card-bg: #ffffff;
+            --surface-2: #f1f5f9;
+            --border-subtle: rgba(15, 23, 42, 0.14);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+        }
+        body.light-mode .fire-box {
+            box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+        }
+        body.light-mode .section-card h3,
+        body.light-mode .cred-row .c-val,
+        body.light-mode .nav-item.active,
+        body.light-mode .nav-item:hover {
+            color: var(--text-main);
+        }
+        body.light-mode .dash-input,
+        body.light-mode .dash-select,
+        body.light-mode .code-area,
+        body.light-mode .cred-row,
+        body.light-mode .app-box-card,
+        body.light-mode .chat-box {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        body.light-mode .chat-msg.ai {
+            color: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--text-main);
+            background-color: var(--bg-dark);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        @keyframes fireRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 0 10px color-mix(in srgb, var(--crimson) 30%, transparent); }
+            50% { box-shadow: 0 0 20px color-mix(in srgb, var(--crimson) 55%, transparent); }
+        }
+
+        @keyframes lightningSweep {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes electricFlicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow:
+                    0 0 6px rgba(255,255,255,0.7),
+                    0 0 14px var(--crimson),
+                    0 0 28px var(--crimson);
+            }
+            20%, 24%, 55% {
+                text-shadow: 0 0 3px rgba(255,255,255,0.5), 0 0 6px var(--crimson);
+            }
+        }
+
+        @keyframes logoHaloPulse {
+            0%, 100% { box-shadow: 0 0 22px rgba(255, 30, 86, 0.55), 0 0 55px rgba(255, 30, 86, 0.25); }
+            50% { box-shadow: 0 0 32px rgba(255, 71, 126, 0.85), 0 0 75px rgba(255, 30, 86, 0.45); }
+        }
+
+        @keyframes toastIn {
+            0% { opacity: 0; transform: translateX(36px) scale(0.94); }
+            100% { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        @keyframes toastOut {
+            0% { opacity: 1; transform: translateX(0) scale(1); }
+            100% { opacity: 0; transform: translateX(36px) scale(0.94); }
+        }
+
+        .lightning-text {
+            background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson-glow) 35%, #ffffff 50%, var(--crimson-glow) 65%, var(--crimson) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: lightningSweep 2.6s linear infinite, electricFlicker 3.5s infinite;
+        }
+
+        #global-lightning-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.72;
+        }
+
+        .fire-box {
+            position: relative;
+            background: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+        }
+
+        .fire-box::before {
+            content: "";
+            position: absolute;
+            inset: -1.5px;
+            border-radius: 15.5px;
+            padding: 1.5px;
+            background: linear-gradient(120deg, var(--crimson), var(--crimson-glow), #ff8824, #b052ff, #249eff, var(--crimson));
+            background-size: 320% 320%;
+            animation: fireRotate 3.2s linear infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.72;
+        }
+
+        .fire-btn {
+            position: relative;
+            border: none;
+            border-radius: 9px;
+            padding: 9px 15px;
+            font-weight: 700;
+            font-size: 13px;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            animation: btnPulse 3s infinite ease-in-out;
+        }
+
+        .fire-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            filter: brightness(1.12);
+        }
+
+        .fire-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .btn-crimson { background: linear-gradient(90deg, var(--crimson), var(--crimson-glow)); }
+        .btn-crimson-outline {
+            background: rgba(20, 6, 12, 0.85);
+            border: 1px solid var(--crimson);
+            color: #f5f2f4;
+        }
+        .btn-blue { background: linear-gradient(135deg, #1b84e6, #249eff); }
+        .btn-green { background: linear-gradient(135deg, #16a860, #26de80); color: #05120b; }
+        .btn-orange { background: linear-gradient(135deg, #e06d12, #ff8824); color: #120900; }
+        .btn-red { background: linear-gradient(135deg, #d91e34, #ff3448); }
+        .btn-purple { background: linear-gradient(135deg, #7c3aed, #b052ff); }
+        .btn-dark { background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text-main); }
+        .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+        .ico {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #toast-container {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+            pointer-events: none;
+        }
+
+        .toast-msg {
+            pointer-events: auto;
+            background: var(--card-bg);
+            border: 1px solid var(--crimson);
+            border-left: 4px solid var(--accent-green);
+            color: var(--text-main);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+            animation: toastIn 0.25s ease forwards;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .toast-msg.warn { border-left-color: var(--accent-orange); }
+        .toast-msg.err  { border-left-color: var(--accent-red); }
+        .toast-msg.closing { animation: toastOut 0.22s ease forwards; }
+
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at 50% 18%, rgba(255, 30, 86, 0.24) 0%, rgba(120, 10, 40, 0.1) 38%, rgba(9, 3, 6, 1) 75%);
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-window {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 540px;
+            background: linear-gradient(180deg, rgba(26, 7, 15, 0.94) 0%, rgba(13, 4, 8, 0.97) 100%);
+            border: 1.5px solid rgba(255, 30, 86, 0.48);
+            border-radius: 16px;
+            box-shadow: 0 0 45px rgba(255, 30, 86, 0.22), inset 0 0 30px rgba(255, 30, 86, 0.08);
+            overflow: hidden;
+            padding-bottom: 28px;
+        }
+
+        .auth-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255, 30, 86, 0.15);
+            background: rgba(18, 4, 10, 0.7);
+        }
+
+        .auth-brand-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .hamburger-lines { display: flex; flex-direction: column; gap: 3.5px; width: 18px; }
+        .hamburger-lines span { height: 2px; background: var(--crimson); border-radius: 2px; box-shadow: 0 0 6px var(--crimson); }
+        .hamburger-lines span:nth-child(2) { width: 13px; }
+
+        .win-controls { display: flex; gap: 8px; }
+        .win-ctrl-btn {
+            width: 28px; height: 26px; border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04); color: #d8cfd3;
+            font-size: 13px; display: flex; align-items: center; justify-content: center;
+        }
+
+        .auth-body { padding: 0 34px; text-align: center; }
+
+        .hanging-wire {
+            width: 3px; height: 28px; margin: 0 auto;
+            background: linear-gradient(180deg, rgba(255, 30, 86, 0.25), #ff1e56);
+            box-shadow: 0 0 12px #ff1e56;
+        }
+
+        .logo-neon-frame {
+            width: 82px; height: 82px; margin: 0 auto 18px; border-radius: 18px; padding: 4px;
+            background: linear-gradient(145deg, #2a0915, #120409);
+            border: 2px solid #ff1e56;
+            animation: logoHaloPulse 2.8s infinite ease-in-out;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .logo-neon-frame img { width: 100%; height: 100%; border-radius: 13px; object-fit: cover; }
+
+        .auth-heading { font-size: 22px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+        .auth-sub-hint { font-size: 12.5px; color: var(--text-muted); margin-bottom: 22px; }
+
+        .neon-field { position: relative; margin-bottom: 14px; }
+        .neon-input {
+            width: 100%; height: 46px; padding: 0 44px 0 16px; border-radius: 10px;
+            border: 1.5px solid rgba(255, 30, 86, 0.45);
+            background: rgba(14, 4, 9, 0.88); color: #ffffff; font-size: 14px; outline: none;
+        }
+        .neon-input::placeholder { color: #7c6771; }
+        .neon-input:focus { border-color: #ff477e; box-shadow: 0 0 14px rgba(255, 30, 86, 0.35); }
+
+        .field-right-ico {
+            position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+            color: #ff1e56; width: 18px; height: 18px; pointer-events: none;
+        }
+
+        .remember-row {
+            display: flex; align-items: center; gap: 10px; margin: 12px 0 20px;
+            font-size: 12.5px; color: #b7a6ae; cursor: pointer; user-select: none;
+        }
+
+        .toggle-pill {
+            width: 36px; height: 20px; border-radius: 20px;
+            background: #2b131d; border: 1px solid rgba(255, 30, 86, 0.45);
+            position: relative; transition: background 0.2s ease;
+        }
+        .toggle-pill::after {
+            content: ""; position: absolute; top: 2px; left: 2px;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: #ff477e; transition: transform 0.2s ease;
+        }
+        #remember-chk:checked + .toggle-pill { background: rgba(255, 30, 86, 0.35); }
+        #remember-chk:checked + .toggle-pill::after { transform: translateX(16px); background: #ffffff; }
+
+        .auth-btn-pair { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-bottom: 20px; }
+        .auth-btn-pair .fire-btn { height: 44px; font-size: 14px; justify-content: center; border-radius: 10px; }
+
+        .divider {
+            display: flex; align-items: center; margin: 14px 0 16px;
+            color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.8px;
+        }
+        .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: rgba(255, 30, 86, 0.22); }
+        .divider span { padding: 0 12px; }
+
+        .social-grid { display: flex; justify-content: center; gap: 12px; }
+        .social-btn {
+            width: 44px; height: 42px; border-radius: 10px;
+            border: 1.5px solid rgba(255, 30, 86, 0.42);
+            background: rgba(22, 6, 13, 0.9); color: #fff;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .social-btn:hover { transform: translateY(-2px) scale(1.06); border-color: #ff477e; }
+        .social-btn svg { width: 20px; height: 20px; }
+
+        .app-shell { flex: 1; display: flex; min-height: 100vh; position: relative; z-index: 1; }
+        .sidebar {
+            width: 262px; flex-shrink: 0; background: var(--panel-bg);
+            border-right: 1px solid var(--border-subtle);
+            padding: 16px 12px; display: flex; flex-direction: column; gap: 4px;
+            transition: background 0.3s ease;
+        }
+        .side-brand { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 8px; }
+        .side-brand img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; border: 1px solid var(--crimson); }
+        .side-brand .b-title { font-weight: 900; font-size: 14px; letter-spacing: 0.4px; }
+        .side-brand .b-sub { font-size: 11px; color: var(--accent-green); word-break: break-all; }
+
+        .nav-item {
+            display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+            border-radius: 9px; font-size: 13px; font-weight: 600;
+            color: var(--text-muted); cursor: pointer; transition: all 0.18s ease;
+        }
+        .nav-item:hover { color: var(--text-main); background: rgba(128, 128, 128, 0.12); transform: translateX(3px); }
+        .nav-item.active {
+            color: var(--text-main);
+            background: color-mix(in srgb, var(--crimson) 20%, transparent);
+            border: 1px solid color-mix(in srgb, var(--crimson) 45%, transparent);
+        }
+        .nav-badge {
+            margin-left: auto;
+            background: var(--crimson);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 12px;
+        }
+
+        .cool-control-box {
+            margin-top: 6px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+        }
+        .cool-trigger-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 2px 0;
+        }
+        .cool-palette-drawer {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .theme-swatches {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .swatch-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+        .swatch-btn:hover, .swatch-btn.active {
+            transform: scale(1.2);
+            border-color: var(--crimson-glow);
+        }
+        .light-dark-btn {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 7px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(128,128,128,0.12);
+            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .side-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .main-content { flex: 1; padding: 20px 24px; max-width: 1440px; width: 100%; }
+
+        .top-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 14px; padding: 14px 20px; margin-bottom: 18px;
+        }
+
+        .user-chip {
+            display: flex; align-items: center; gap: 10px;
+            background: var(--surface-2); border: 1px solid var(--border-subtle);
+            padding: 6px 12px; border-radius: 10px;
+        }
+        .user-avatar {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--crimson); color: #fff; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; font-size: 13px;
+        }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px; margin-bottom: 18px;
+        }
+        .stat-card { padding: 15px 18px; }
+        .stat-card .s-val { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+        .stat-card .s-label { font-size: 12px; color: var(--text-muted); }
+
+        .two-col {
+            display: grid; grid-template-columns: 1.05fr 1.25fr;
+            gap: 18px; margin-bottom: 18px;
+        }
+        @media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
+
+        .section-card { padding: 18px 20px; margin-bottom: 18px; }
+        .section-card h3 { display: flex; align-items: center; gap: 8px; font-size: 15.5px; margin-bottom: 6px; color: var(--text-main); }
+        .section-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; }
+
+        .cred-row {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            padding: 10px 13px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .cred-row .c-lbl { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 3px; }
+        .cred-row .c-val { font-family: Consolas, monospace; font-size: 13px; color: var(--text-main); font-weight: 700; word-break: break-all; }
+
+        .dash-input, .dash-select, .code-area {
+            width: 100%; padding: 10px 13px; border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(0, 0, 0, 0.42); color: var(--text-main);
+            font-size: 13.5px; outline: none;
+        }
+        .dash-input:focus, .dash-select:focus { border-color: var(--crimson); }
+        .code-area { font-family: Consolas, monospace; font-size: 12px; line-height: 1.5; min-height: 210px; resize: vertical; }
+
+        .app-box-card {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 12px;
+        }
+        .app-box-card.selected { border-color: var(--accent-green); }
+        .app-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; align-items: center; }
+
+        .table-wrap { overflow-x: auto; margin-top: 8px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
+        th { color: var(--text-muted); font-size: 11px; text-transform: uppercase; }
+
+        .key-pill {
+            font-family: Consolas, monospace; font-weight: 700; color: var(--crimson-glow);
+            background: color-mix(in srgb, var(--crimson) 15%, transparent); padding: 4px 8px; border-radius: 7px;
+            border: 1px dashed var(--crimson); cursor: pointer; display: inline-block;
+        }
+
+        .badge { padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
+        .b-active { background: rgba(38, 222, 128, 0.16); color: var(--accent-green); border: 1px solid rgba(38, 222, 128, 0.35); }
+        .b-pending { background: rgba(255, 136, 36, 0.18); color: var(--accent-orange); border: 1px solid rgba(255, 136, 36, 0.4); }
+        .b-off { background: rgba(255, 52, 72, 0.16); color: var(--accent-red); border: 1px solid rgba(255, 52, 72, 0.35); }
+
+        .telegram-contact-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(38, 165, 228, 0.16), rgba(16, 28, 45, 0.85));
+            border: 1.5px solid rgba(38, 165, 228, 0.48);
+            text-decoration: none;
+            color: #ffffff;
+            max-width: 440px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .telegram-contact-card:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 10px 26px rgba(38, 165, 228, 0.35);
+        }
+
+        .chat-box {
+            height: 360px;
+            overflow-y: auto;
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .chat-msg {
+            max-width: 82%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            word-wrap: break-word;
+        }
+        .chat-msg.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--crimson), var(--crimson-glow));
+            color: #ffffff;
+            border-bottom-right-radius: 3px;
+        }
+        .chat-msg.ai {
+            align-self: flex-start;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            border-bottom-left-radius: 3px;
+        }
+        .chat-msg img.chat-upload-preview {
+            max-width: 220px;
+            border-radius: 8px;
+            margin-top: 6px;
+            display: block;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .chat-qr-img {
+            max-width: 230px;
+            border-radius: 12px;
+            margin-top: 10px;
+            border: 2px solid var(--crimson);
+            background: #fff;
+            padding: 6px;
+            display: block;
+        }
+        .chat-input-bar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .price-tier-card {
+            padding: 14px 12px;
+            border-radius: 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .price-tier-card:hover, .price-tier-card.selected {
+            transform: translateY(-2px);
+            border-color: var(--crimson);
+        }
+        .price-amount { font-size: 22px; font-weight: 900; color: var(--accent-green); }
+        .price-quota { font-size: 13px; font-weight: 700; color: var(--text-main); margin-top: 4px; }
+
+        .admin-post-card {
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            margin-top: 12px;
+        }
+        .admin-post-card video, .admin-post-card img {
+            max-width: 100%;
+            max-height: 360px;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: block;
+            background: #000;
+        }
+
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84);
+            backdrop-filter: blur(7px); display: flex; align-items: center; justify-content: center;
+            z-index: 9999; padding: 16px;
+        }
+        .modal-card { width: 100%; max-width: 560px; padding: 24px; text-align: center; }
+
+        .site-footer {
+            background: var(--panel-bg);
+            border-top: 1px solid var(--border-subtle);
+            padding: 16px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; cursor: pointer; transition: color 0.18s ease; }
+        .footer-links a:hover { color: var(--text-main); }
+
+        .hidden { display: none !important; }
+        @media (max-width: 820px) {
+            .app-shell { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+            .auth-body { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="global-lightning-canvas"></canvas>
+<div id="toast-container"></div>
+
+<!-- 1. LOGIN SCREEN -->
+<div id="auth-screen" class="auth-wrapper">
+    <div class="auth-window">
+        <div class="auth-topbar">
+            <div class="auth-brand-left">
+                <div class="hamburger-lines">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="lightning-text">NIT SYSTEM KEY</span>
+            </div>
+            <div class="win-controls">
+                <div class="win-ctrl-btn">&minus;</div>
+                <div class="win-ctrl-btn">&times;</div>
+            </div>
+        </div>
+
+        <div class="auth-body">
+            <div class="hanging-wire"></div>
+            <div class="logo-neon-frame">
+                <img src="logo.png" alt="NIT SYSTEM Key" onerror="this.style.display='none'">
+            </div>
+
+            <div class="auth-heading lightning-text" id="auth-heading-text">HELLO AGAIN!</div>
+            <div class="auth-sub-hint" id="auth-sub-hint">We're glad you're back. Please enter your login details.</div>
+
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <div class="neon-field">
+                    <input type="text" id="auth-user" class="neon-input" placeholder="Username or Email">
+                    <svg class="field-right-ico" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                    </svg>
+                </div>
+
+                <div class="neon-field">
+                    <input type="password" id="auth-pass" class="neon-input" placeholder="Password">
+                    <svg class="field-right-ico" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                </div>
+
+                <label class="remember-row">
+                    <input type="checkbox" id="remember-chk" checked style="display:none;">
+                    <span class="toggle-pill"></span>
+                    <span>Remember Username &amp; Password</span>
+                </label>
+
+                <div class="auth-btn-pair">
+                    <button type="submit" id="auth-submit-btn" class="fire-btn btn-crimson">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        <span id="auth-submit-label">Login</span>
+                    </button>
+
+                    <button type="button" id="auth-toggle-btn" class="fire-btn btn-crimson-outline" onclick="toggleAuthMode()">
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        <span id="auth-toggle-label">Register</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="divider"><span>or continue with</span></div>
+
+            <div class="social-grid">
+                <button type="button" class="social-btn" title="Login with Google" onclick="socialLogin('Google')">
+                    <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.21z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+                </button>
+                <button type="button" class="social-btn" title="Login with Apple ID" onclick="socialLogin('Apple ID')">
+                    <svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+                </button>
+                <button type="button" class="social-btn" title="Login with Discord" onclick="socialLogin('Discord')">
+                    <svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+                </button>
+                <button type="button" class="social-btn" title="Login with Telegram" onclick="socialLogin('Telegram')">
+                    <svg viewBox="0 0 24 24" fill="#26A5E4"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161l-1.97 9.289c-.146.658-.537.818-1.084.508l-3-2.211-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.836.945z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. DASHBOARD SHELL -->
+<div id="dashboard-screen" class="app-shell hidden">
+    <aside class="sidebar">
+        <div class="side-brand fire-box">
+            <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+            <div>
+                <div class="b-title lightning-text">NIT SYSTEM Key</div>
+                <div class="b-sub" id="side-email">Account</div>
+            </div>
+        </div>
+
+        <div class="nav-item active" onclick="switchSection('apps', this)">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Manage Apps</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('licenses', this)">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            <span>Licenses</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('users', this)">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Users</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('tokens', this)">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span>Tokens</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('subscriptions', this)">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Subscriptions</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('webhooks', this)">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Webhooks</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('settings', this)">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('api-hub', this)">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Get API</span>
+        </div>
+
+        <div class="cool-control-box">
+            <button type="button" class="cool-trigger-btn" onclick="toggleCoolDrawer()">
+                <span>✨ Cool</span>
+                <span id="cool-arrow">▾</span>
+            </button>
+            <div id="cool-palette-drawer" class="cool-palette-drawer hidden">
+                <div class="theme-swatches">
+                    <button type="button" class="swatch-btn active" style="background:#ff1e56;" title="Crimson Red" onclick="setDashboardTheme('crimson', this)"></button>
+                    <button type="button" class="swatch-btn" style="background:#249eff;" title="Electric Blue" onclick="setDashboardTheme('blue', this)"></button>
+                    <button type="button" class="swatch-btn" style="background:#b052ff;" title="Cyber Purple" onclick="setDashboardTheme('purple', this)"></button>
+                    <button type="button" class="swatch-btn" style="background:#26de80;" title="Neon Green" onclick="setDashboardTheme('green', this)"></button>
+                    <button type="button" class="swatch-btn" style="background:#ffb324;" title="Royal Gold" onclick="setDashboardTheme('gold', this)"></button>
+                </div>
+                <button type="button" id="light-dark-toggle-btn" class="light-dark-btn" onclick="toggleLightDarkMode()">
+                    <span id="light-dark-icon">☀️</span>
+                    <span id="light-dark-label">ភ្លឺ (Light Mode)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-item" onclick="switchSection('new-video-admin', this)">
+            <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>NEW VIDEO Admin</span>
+            <span class="nav-badge" id="new-video-badge">0</span>
+        </div>
+
+        <div class="nav-item" onclick="switchSection('contacts', this)">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Contacts</span>
+        </div>
+
+        <div class="nav-item" onclick="switchSection('ai-reply', this)">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
+            <span>AI Reply &amp; Chat</span>
+        </div>
+
+        <div id="nav-admin-studio" class="nav-item hidden" onclick="switchSection('admin-studio', this)">
+            <svg class="ico" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            <span>Admin Studio</span>
+        </div>
+
+        <div class="side-footer">
+            <button class="fire-btn btn-red" style="width:100%;justify-content:center;" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <main class="main-content">
+            <div class="top-bar fire-box">
+                <div>
+                    <h2 id="page-title" class="lightning-text">Manage Applications</h2>
+                    <p style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">
+                        Current Application: <strong id="top-app-name" style="color:var(--text-main);">-</strong> &bull;
+                        Plan Status: <strong id="access-status-text" style="color:var(--accent-orange);">Checking...</strong>
+                    </p>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <button id="upgrade-top-btn" class="fire-btn btn-crimson btn-sm" onclick="openPayModal()">
+                        💳 Buy / Upgrade VIP
+                    </button>
+                    <button class="fire-btn btn-dark btn-sm" onclick="replayWelcomeVoice()" title="Replay Welcome Voice">
+                        🔊 Welcome Voice
+                    </button>
+                    <div class="user-chip">
+                        <div class="user-avatar" id="user-avatar-letter">U</div>
+                        <div>
+                            <div style="font-size:12.5px;font-weight:700;color:var(--text-main);" id="header-gmail">-</div>
+                            <div style="font-size:10.5px;color:var(--accent-green);" id="header-role">Account</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card fire-box">
+                    <div class="s-val" id="stat-apps">0</div>
+                    <div class="s-label">Total Apps</div>
+                </div>
+                <div class="stat-card fire-box">
+                    <div class="s-val" style="color:var(--accent-green);" id="stat-active-apps">0</div>
+                    <div class="s-label">Active Apps</div>
+                </div>
+                <div class="stat-card fire-box">
+                    <div class="s-val" style="color:var(--accent-orange);" id="stat-paused-apps">0</div>
+                    <div class="s-label">Paused Apps</div>
+                </div>
+                <div class="stat-card fire-box">
+                    <div class="s-val" style="color:var(--accent-green);" id="stat-keys">0</div>
+                    <div class="s-label">Total Keys</div>
+                </div>
+                <div class="stat-card fire-box">
+                    <div class="s-val" style="color:#6bc0ff;" id="stat-quota-left">13 / 13</div>
+                    <div class="s-label" id="stat-quota-label">Free Quota Left</div>
+                </div>
+                <div class="stat-card fire-box">
+                    <div class="s-val" id="stat-plan-badge" style="color:var(--accent-orange);">FREE 13</div>
+                    <div class="s-label" id="stat-plan-sub">13 Free Uses</div>
+                </div>
+            </div>
+
+            <!-- 1. MANAGE APPS -->
+            <div id="sec-apps">
+                <div class="two-col">
+                    <div class="section-card fire-box" style="margin-bottom:0;">
+                        <h3>
+                            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span>Application Credentials</span>
+                        </h3>
+                        <div class="section-sub">Simply replace the placeholder code in the example with these</div>
+
+                        <div class="cred-row">
+                            <div>
+                                <div class="c-lbl">APPLICATION NAME</div>
+                                <div class="c-val" id="cred-app-name">Not Selected</div>
+                            </div>
+                            <button class="fire-btn btn-dark btn-sm" onclick="copyTextById('cred-app-name')">Copy</button>
+                        </div>
+
+                        <div class="cred-row">
+                            <div>
+                                <div class="c-lbl">ACCOUNT OWNER ID</div>
+                                <div class="c-val" id="cred-owner-id">-</div>
+                            </div>
+                            <button class="fire-btn btn-dark btn-sm" onclick="copyTextById('cred-owner-id')">Copy</button>
+                        </div>
+
+                        <div class="cred-row">
+                            <div>
+                                <div class="c-lbl">APPLICATION SECRET</div>
+                                <div class="c-val" id="cred-app-secret">-</div>
+                            </div>
+                            <button class="fire-btn btn-dark btn-sm" onclick="copyTextById('cred-app-secret')">Copy</button>
+                        </div>
+
+                        <div class="cred-row">
+                            <div>
+                                <div class="c-lbl">APPLICATION VERSION</div>
+                                <div class="c-val" id="cred-app-ver">-</div>
+                            </div>
+                            <button class="fire-btn btn-dark btn-sm" onclick="copyTextById('cred-app-ver')">Copy</button>
+                        </div>
+
+                        <button class="fire-btn btn-orange" style="margin-top:6px;" onclick="refreshSelectedAppSecret()">
+                            Refresh Application Secret
+                        </button>
+                    </div>
+
+                    <div class="section-card fire-box" style="margin-bottom:0;">
+                        <h3>
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                            <span>My Applications</span>
+                        </h3>
+                        <div class="section-sub" id="apps-plan-hint">Admin free unlimited • Users get 13 free creates/keys then VIP required</div>
+
+                        <div class="form-grid" style="margin-bottom:12px;">
+                            <input type="text" id="app-name-input" class="dash-input" placeholder="Application Name (e.g. NITBYPASS)">
+                            <input type="text" id="app-ver-input" class="dash-input" value="1.0" placeholder="Version (e.g. 1.0)">
+                            <button class="fire-btn btn-crimson" style="justify-content:center;" onclick="createAppDirect()">
+                                + Create Application
+                            </button>
+                        </div>
+
+                        <div id="my-apps-list">
+                            <p style="color:var(--text-muted);font-size:13px;">Loading your applications...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. LICENSES -->
+            <div id="sec-licenses" class="hidden">
+                <div class="section-card fire-box">
+                    <h3>
+                        <svg class="ico" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                        <span>Generate License Key (App: <span id="lic-selected-app">None</span>)</span>
+                    </h3>
+                    <div class="form-grid">
+                        <input type="text" id="new-key-code" class="dash-input" placeholder="Custom Key (Optional - Auto if empty)">
+                        <input type="text" id="new-key-note" class="dash-input" placeholder="Customer / Note">
+                        <select id="new-key-days" class="dash-select">
+                            <option value="1">1 Day</option>
+                            <option value="7">7 Days</option>
+                            <option value="30" selected>30 Days (1 Month)</option>
+                            <option value="365">365 Days</option>
+                            <option value="0">Lifetime</option>
+                        </select>
+                        <button class="fire-btn btn-crimson" style="justify-content:center;" onclick="createLicenseKey()">+ Create Key</button>
+                    </div>
+                </div>
+
+                <div class="section-card fire-box">
+                    <h3><span>My License Keys</span></h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Key</th>
+                                    <th>App</th>
+                                    <th>Note</th>
+                                    <th>Status</th>
+                                    <th>Expires</th>
+                                    <th>HWID</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="my-keys-tbody">
+                                <tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No keys yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. USERS -->
+            <div id="sec-users" class="hidden">
+                <div class="section-card fire-box">
+                    <h3><span>Create / Register App User</span></h3>
+                    <div class="form-grid">
+                        <input type="text" id="new-user-name" class="dash-input" placeholder="Username">
+                        <input type="text" id="new-user-hwid" class="dash-input" placeholder="HWID (Optional)">
+                        <select id="new-user-sub" class="dash-select">
+                            <option value="Default (30d)">Default (30d)</option>
+                            <option value="VIP">VIP</option>
+                            <option value="Lifetime">Lifetime</option>
+                        </select>
+                        <button class="fire-btn btn-green" style="justify-content:center;" onclick="addAppUser()">+ Add User</button>
+                    </div>
+                </div>
+
+                <div class="section-card fire-box">
+                    <h3><span>Application Users</span></h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Username</th><th>Subscription</th><th>HWID</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="users-tbody">
+                                <tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No users yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. TOKENS -->
+            <div id="sec-tokens" class="hidden">
+                <div class="section-card fire-box">
+                    <h3><span>Generate Access Token</span></h3>
+                    <div class="form-grid">
+                        <input type="text" id="token-label" class="dash-input" placeholder="Token Label (e.g. Loader Token)">
+                        <select id="token-days" class="dash-select">
+                            <option value="1">1 Day</option>
+                            <option value="7">7 Days</option>
+                            <option value="30" selected>30 Days</option>
+                        </select>
+                        <button class="fire-btn btn-purple" style="justify-content:center;" onclick="createAccessToken()">+ Generate Token</button>
+                    </div>
+                    <div class="table-wrap" style="margin-top:14px;">
+                        <table>
+                            <thead><tr><th>Token</th><th>Label</th><th>Expires</th><th>Action</th></tr></thead>
+                            <tbody id="tokens-tbody">
+                                <tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No tokens created</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. SUBSCRIPTIONS -->
+            <div id="sec-subscriptions" class="hidden">
+                <div class="section-card fire-box">
+                    <h3><span>Subscription &amp; Billing</span></h3>
+                    <p class="section-sub">គណនី Admin (<code>akbro7282@gmail.com</code>) ប្រើប្រាស់បានដោយឥតគិតថ្លៃ។ សម្រាប់គណនីទូទៅ អាចប្រើហ្វ្រីបាន 13 ដង រួចទិញគម្រោងតាមតម្លៃ $5 / $10 / $20។</p>
+                    <div class="form-grid">
+                        <div class="cred-row" style="margin:0;">
+                            <div>
+                                <div class="c-lbl">CURRENT ACCOUNT PLAN</div>
+                                <div class="c-val" id="sub-plan-detail">Free / Admin Unlimited</div>
+                            </div>
+                            <button class="fire-btn btn-crimson btn-sm" onclick="openPayModal()">Buy / Upgrade VIP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. WEBHOOKS -->
+            <div id="sec-webhooks" class="hidden">
+                <div class="section-card fire-box">
+                    <h3><span>Webhook Configuration</span></h3>
+                    <div class="form-grid">
+                        <input type="text" id="webhook-name" class="dash-input" placeholder="Webhook Name">
+                        <input type="text" id="webhook-url" class="dash-input" placeholder="https://discord.com/api/webhooks/...">
+                        <button class="fire-btn btn-crimson" style="justify-content:center;" onclick="saveWebhook()">Save Webhook</button>
+                    </div>
+                    <div class="table-wrap" style="margin-top:14px;">
+                        <table>
+                            <thead><tr><th>Name</th><th>URL</th><th>Action</th></tr></thead>
+                            <tbody id="webhooks-tbody">
+                                <tr><td colspan="3" style="text-align:center;color:var(--text-muted);">No webhooks saved</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. SETTINGS -->
+            <div id="sec-settings" class="hidden">
+                <div class="section-card fire-box">
+                    <h3><span>Application Security &amp; Protection Settings</span></h3>
+                    <div class="form-grid" style="margin-bottom:14px;">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                            <input type="checkbox" id="set-hwid-lock" checked> HWID Lock Enabled
+                        </label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                            <input type="checkbox" id="set-version-check" checked> Version Check Enabled
+                        </label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                            <input type="checkbox" id="set-anti-debug" checked> Anti-Debug / Tamper Guard
+                        </label>
+                    </div>
+                    <button class="fire-btn btn-green" onclick="saveAppSettings()">Save Settings</button>
+                </div>
+            </div>
+
+            <!-- 8. GET API -->
+            <div id="sec-api-hub" class="hidden">
+                <div class="section-card fire-box">
+                    <h3>
+                        <svg class="ico" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        <span>NIT SYSTEM Key API (Copy &amp; Use in Your App)</span>
+                    </h3>
+                    <p style="color:var(--text-muted);font-size:13px;margin-bottom:12px;">
+                        ចម្លង API Endpoint និងកូដទៅប្រើក្នុងកម្មវិធីរបស់អ្នក។
+                    </p>
+
+                    <div id="api-unlocked-panel">
+                        <div class="cred-row">
+                            <div>
+                                <div class="c-lbl">API VERIFY ENDPOINT (GET / PATCH)</div>
+                                <div class="c-val" id="api-endpoint-url">https://firestore.googleapis.com/v1/projects/nit-key-system/databases/(default)/documents/keys/{LICENSE_KEY}</div>
+                            </div>
+                            <button class="fire-btn btn-crimson btn-sm" onclick="copyTextById('api-endpoint-url')">Copy URL</button>
+                        </div>
+
+                        <textarea id="api-usage-code" class="code-area" readonly></textarea>
+                        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                            <button class="fire-btn btn-green" onclick="copyTextById('api-usage-code')">Copy API Code</button>
+                            <button class="fire-btn btn-crimson" onclick="downloadApiHeader()">Download nit_system_key_api.hpp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. NEW VIDEO ADMIN -->
+            <div id="sec-new-video-admin" class="hidden">
+                <div class="section-card fire-box">
+                    <h3>
+                        <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>NEW VIDEO Admin — វីដេអូ និងព័ត៌មានថ្មីពី Admin</span>
+                    </h3>
+                    <div class="section-sub">
+                        រាល់រូបភាព និងវីដេអូដែល Admin (`akbro7282@gmail.com`) បង្ហោះ នឹងបង្ហាញនៅទីនេះឲ្យភ្ញៀវ/អ្នកប្រើប្រាស់ឃើញទាំងអស់។
+                    </div>
+                    <div id="new-video-admin-feed"></div>
+                </div>
+            </div>
+
+            <!-- 10. CONTACTS -->
+            <div id="sec-contacts" class="hidden">
+                <div class="section-card fire-box">
+                    <h3>
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Contacts &amp; Official Telegram Support</span>
+                    </h3>
+                    <div class="section-sub">ចុចលើ Telegram ខាងក្រោមដើម្បីទាក់ទង Admin ផ្ទាល់ ឬបញ្ជាទិញ Key / VIP Plan</div>
+
+                    <a href="https://t.me/nit999k" target="_blank" rel="noopener noreferrer" class="telegram-contact-card">
+                        <div style="width:54px;height:54px;border-radius:14px;background:#26A5E4;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 18px rgba(38,165,228,0.65);">
+                            <svg viewBox="0 0 24 24" width="30" height="30" fill="#ffffff">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161l-1.97 9.289c-.146.658-.537.818-1.084.508l-3-2.211-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.836.945z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div style="font-size:16px;font-weight:800;color:#ffffff;">Telegram Official (@nit999k)</div>
+                            <div style="font-size:13px;color:#7dd3fc;margin-top:3px;">https://t.me/nit999k</div>
+                            <div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">ចុចដើម្បីបើក Telegram ឆាតផ្ទាល់ជាមួយ Admin</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 11. AI REPLY & CHAT -->
+            <div id="sec-ai-reply" class="hidden">
+                <div class="section-card fire-box">
+                    <h3>
+                        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
+                        <span>NIT SYSTEM AI Assistant (ឆាតសួរ • ផ្ញើរូប • និយាយសំឡេងតបជាខ្មែរ • ទិញ Key)</span>
+                    </h3>
+                    <div class="section-sub">
+                        ពេលអ្នកនិយាយសំឡេង (`🎤 និយាយ`) AI នឹងឆ្លើយតប និង <strong>និយាយតាម/តបជាសំឡេងភាសាខ្មែរ</strong> វិញភ្លាមៗ!
+                    </div>
+
+                    <div id="ai-chat-box" class="chat-box">
+                        <div class="chat-msg ai">
+                            <div>
+                                សួស្តី! ខ្ញុំជាជំនួយការ <strong>NIT SYSTEM Key AI</strong> 🤖⚡<br>
+                                តើអ្នកចង់សួរអំពីការប្រើប្រាស់ប្រព័ន្ធ ឬចង់ <strong>ទិញគម្រោង / Key</strong> មែនទេ? អ្នកអាចវាយអក្សរ ផ្ញើរូបភាព ឬចុច 🎤 និយាយសំឡេងជាភាសាខ្មែរ ខ្ញុំនឹងតបជាសំឡេងខ្មែរជូន!
+                            </div>
+                            <button type="button" class="fire-btn btn-dark btn-sm" style="margin-top:8px;" onclick="speakKhmerMessage('សួស្តី! ខ្ញុំជាជំនួយការ NIT SYSTEM Key AI សូមស្វាគមន៍។')">
+                                🔊 ស្តាប់សំឡេងខ្មែរ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="pending-img-bar" class="hidden" style="margin-bottom:8px;font-size:12px;color:var(--accent-green);">
+                        📎 បានភ្ជាប់រូបភាព៖ <span id="pending-img-name">image.png</span>
+                        <a style="color:var(--accent-red);cursor:pointer;margin-left:8px;" onclick="clearChatImage()">[លុបរូប]</a>
+                    </div>
+
+                    <div class="chat-input-bar">
+                        <input type="file" id="chat-img-input" accept="image/*" class="hidden" onchange="handleChatImageSelect(event)">
+                        <button type="button" class="fire-btn btn-dark" onclick="document.getElementById('chat-img-input').click()" title="ផ្ញើរូបភាព">
+                            🖼️ ផ្ញើរូប
+                        </button>
+                        <button type="button" id="voice-mic-btn" class="fire-btn btn-purple" onclick="toggleVoiceInput()" title="និយាយសំឡេង">
+                            🎤 និយាយ
+                        </button>
+                        <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);cursor:pointer;">
+                            <input type="checkbox" id="repeat-voice-khmer" checked> និយាយតាម/តបសំឡេងខ្មែរ
+                        </label>
+                        <input type="text" id="ai-chat-input" class="dash-input" style="flex:1;min-width:190px;" placeholder="សរសេរសំណួរ ឬវាយ 'ចង់ទិញ'..." onkeydown="if(event.key==='Enter') sendAiChatMessage()">
+                        <button type="button" class="fire-btn btn-crimson" onclick="sendAiChatMessage()">
+                            ផ្ញើសារ ➤
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. ADMIN STUDIO -->
+            <div id="sec-admin-studio" class="hidden">
+                <div class="section-card fire-box">
+                    <h3>
+                        <svg class="ico" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                        <span>Admin Studio — បង្ហោះវីដេអូ ឬប្រកាសព័ត៌មាន (akbro7282@gmail.com)</span>
+                    </h3>
+                    <div class="section-sub">រូបភាព និងសារ នឹង sync ទៅគ្រប់ Browser ភ្ញៀវនៅក្នុងម៉ឺនុយ <strong>NEW VIDEO Admin</strong> ស្វ័យប្រវត្តិ (បើមាន Link វីដេអូ .mp4 ក៏អាចដាក់បានដែរ)</div>
+
+                    <div style="display:flex;flex-direction:column;gap:12px;">
+                        <input type="text" id="admin-post-title" class="dash-input" placeholder="ចំណងជើងវីដេអូ ឬសារប្រកាស (ឧ. BYPASS UID NEW UPDATE)">
+                        <textarea id="admin-post-text" class="dash-input" style="min-height:80px;" placeholder="សរសេរសារ ឬព័ត៌មានដែលចង់បង្ហោះ..."></textarea>
+                        <input type="text" id="admin-video-url" class="dash-input" placeholder="Video Link (.mp4) ជម្រើសបន្ថែម ដើម្បីឲ្យភ្ញៀវមើលឆ្លង Device (Optional)">
+                        <div class="form-grid">
+                            <input type="file" id="admin-media-file" accept="video/*,image/*" class="dash-input" onchange="handleAdminMediaSelect(event)">
+                            <button type="button" id="publish-admin-btn" class="fire-btn btn-crimson" style="justify-content:center;" onclick="publishAdminPost()">
+                                🚀 បង្ហោះ (Post Now)
+                            </button>
+                        </div>
+                        <div id="admin-selected-file-info" style="font-size:12px;color:var(--accent-green);"></div>
+                    </div>
+
+                    <div id="admin-posts-feed" style="margin-top:16px;"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div>Copyright &copy; 2020 - 2026 NIT SYSTEM Key LLC. All Rights Reserved.</div>
+            <div class="footer-links">
+                <a onclick="openInfoModal('Terms and Conditions', 'By using NIT SYSTEM Key, you agree to use license generation and HWID features responsibly.')">Terms and Conditions</a>
+                <a onclick="openInfoModal('Privacy', 'NIT SYSTEM Key stores application credentials and license keys for your account management.')">Privacy</a>
+                <a onclick="openInfoModal('Examples', 'Use NIT SYSTEM Key API endpoints to verify license keys, bind HWID, and validate application version.')">Examples</a>
+                <a onclick="openInfoModal('Docs', '1. Create an Application. 2. Generate license keys in Licenses tab. 3. Copy API code from Get API tab.')">Docs</a>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<!-- BUY / UPGRADE VIP PRICING & KHQR MODAL -->
+<div id="pay-modal" class="modal-backdrop hidden">
+    <div class="modal-card fire-box">
+        <h3 class="lightning-text" style="font-size:20px;margin-bottom:6px;">💎 BUY / UPGRADE VIP KEY QUOTA</h3>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.55;">
+            ជ្រើសរើសកញ្ចប់តម្លៃដើម្បីបង្កើត Key / Application បន្ថែម ហើយស្កេន <strong>KHQR</strong> ខាងក្រោម៖
+        </p>
+
+        <div class="pricing-grid">
+            <div class="price-tier-card selected" id="tier-5" onclick="selectPriceTier(5, 30, this)">
+                <div class="price-amount">$5</div>
+                <div class="price-quota">បង្កើតបាន 30 ដង</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">30 Key / App Uses</div>
+            </div>
+            <div class="price-tier-card" id="tier-10" onclick="selectPriceTier(10, 60, this)">
+                <div class="price-amount">$10</div>
+                <div class="price-quota">បង្កើតបាន 60 ដង</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">60 Key / App Uses</div>
+            </div>
+            <div class="price-tier-card" id="tier-20" onclick="selectPriceTier(20, 120, this)">
+                <div class="price-amount">$20</div>
+                <div class="price-quota">បង្កើតបាន 120 ដង</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">120 Key / App Uses</div>
+            </div>
+        </div>
+
+        <div style="font-size:13px;margin-bottom:10px;color:var(--text-main);">
+            បានជ្រើសរើស៖ <strong id="selected-tier-summary" style="color:var(--crimson-glow);">$5 — បង្កើតបាន 30 ដង</strong>
+        </div>
+
+        <img src="khqr.png" alt="KHQR Payment" style="width:225px;max-width:100%;border-radius:12px;border:2px solid var(--crimson);background:#fff;padding:6px;margin:0 auto 14px;display:block;" onerror="this.alt='khqr.png not found'">
+
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a href="https://t.me/nit999k" target="_blank" class="fire-btn btn-blue" style="text-decoration:none;">ផ្ញើវិក្កយបត្រ Telegram</a>
+            <button class="fire-btn btn-dark" onclick="document.getElementById('pay-modal').classList.add('hidden')">បិទផ្ទាំង</button>
+        </div>
+    </div>
+</div>
+
+<!-- INFO MODAL -->
+<div id="info-modal" class="modal-backdrop hidden">
+    <div class="modal-card fire-box" style="text-align:left;">
+        <h3 id="info-modal-title" style="color:var(--text-main);margin-bottom:10px;">Information</h3>
+        <p id="info-modal-body" style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px;"></p>
+        <button class="fire-btn btn-crimson" onclick="document.getElementById('info-modal').classList.add('hidden')">Close</button>
+    </div>
+</div>
+
+<script>
+    (function initGlobalLightning() {
+        const canvas = document.getElementById("global-lightning-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let w = 0, h = 0;
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        let bolts = [];
+        function spawnBolt() {
+            const startX = Math.random() * w;
+            let x = startX, y = 0;
+            const pts = [{ x, y }];
+            while (y < h * 0.9) {
+                x += (Math.random() - 0.5) * 75;
+                y += 18 + Math.random() * 28;
+                pts.push({ x, y });
+            }
+            bolts.push({ pts, alpha: 0.95 });
+        }
+
+        function getBoltColor() {
+            if (document.body.classList.contains("theme-blue")) return { glow: "#249eff", rgba: "36, 158, 255" };
+            if (document.body.classList.contains("theme-purple")) return { glow: "#b052ff", rgba: "176, 82, 255" };
+            if (document.body.classList.contains("theme-green")) return { glow: "#26de80", rgba: "38, 222, 128" };
+            if (document.body.classList.contains("theme-gold")) return { glow: "#ffb324", rgba: "255, 179, 36" };
+            return { glow: "#ff1e56", rgba: "255, 71, 126" };
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, w, h);
+            if (Math.random() < 0.038 && bolts.length < 3) {
+                spawnBolt();
+            }
+            const col = getBoltColor();
+            for (let i = bolts.length - 1; i >= 0; i--) {
+                const b = bolts[i];
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(b.pts[0].x, b.pts[0].y);
+                for (let j = 1; j < b.pts.length; j++) {
+                    ctx.lineTo(b.pts[j].x, b.pts[j].y);
+                }
+                ctx.strokeStyle = `rgba(${col.rgba}, ${b.alpha})`;
+                ctx.lineWidth = 2;
+                ctx.shadowColor = col.glow;
+                ctx.shadowBlur = 18;
+                ctx.stroke();
+
+                ctx.strokeStyle = `rgba(255, 255, 255, ${b.alpha * 0.85})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+                ctx.restore();
+
+                b.alpha -= 0.042;
+                if (b.alpha <= 0) bolts.splice(i, 1);
+            }
+            requestAnimationFrame(loop);
+        }
+        loop();
+    })();
+</script>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+        getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+        getAuth, signInWithPopup, GoogleAuthProvider, OAuthProvider
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyADdqcsm9M26Xb8YVtXqDoTVAb-fr8RlI8",
+        authDomain: "nit-key-system.firebaseapp.com",
+        projectId: "nit-key-system",
+        storageBucket: "nit-key-system.firebasestorage.app",
+        messagingSenderId: "295346749101",
+        appId: "1:295346749101:web:cde97fd441a68403395024",
+        measurementId: "G-21P99FCBMV"
+    };
+
+    const ADMIN_EMAIL = "akbro7282@gmail.com";
+    const FREE_QUOTA_LIMIT = 13;
+
+    let app = null, db = null, auth = null;
+    try {
+        app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+    } catch (e) {
+        console.error("Firebase init error:", e);
+    }
+
+    const sessionMediaUrlMap = new Map();
+    let adminPostsList = [];
+    let adminPostsListenerStarted = false;
+
+    window.toggleCoolDrawer = function() {
+        const drawer = document.getElementById("cool-palette-drawer");
+        const arrow = document.getElementById("cool-arrow");
+        if (!drawer) return;
+        const isHidden = drawer.classList.toggle("hidden");
+        if (arrow) arrow.innerText = isHidden ? "▾" : "▴";
+    };
+
+    window.setDashboardTheme = function(themeName, btnEl) {
+        document.body.classList.remove("theme-blue", "theme-purple", "theme-green", "theme-gold");
+        if (themeName !== "crimson") {
+            document.body.classList.add("theme-" + themeName);
+        }
+        document.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("active"));
+        if (btnEl) btnEl.classList.add("active");
+        localStorage.setItem("nit_dash_theme", themeName);
+        showToast("បានប្តូរពណ៌ Dashboard រួចរាល់!", "ok");
+    };
+
+    window.toggleLightDarkMode = function() {
+        const isLight = document.body.classList.toggle("light-mode");
+        localStorage.setItem("nit_light_mode", isLight ? "1" : "0");
+        updateLightDarkButton(isLight);
+        showToast(isLight ? "បានប្តូរទៅមុខងារ ភ្លឺ (Light Mode)" : "បានប្តូរទៅមុខងារ ងងឹត (Dark Mode)", "ok");
+    };
+
+    function updateLightDarkButton(isLight) {
+        const icon = document.getElementById("light-dark-icon");
+        const label = document.getElementById("light-dark-label");
+        if (icon) icon.innerText = isLight ? "🌙" : "☀️";
+        if (label) label.innerText = isLight ? "ងងឹត (Dark Mode)" : "ភ្លឺ (Light Mode)";
+    }
+
+    function startGlobalAdminPostsListener() {
+        if (!db || adminPostsListenerStarted) return;
+        adminPostsListenerStarted = true;
+        onSnapshot(collection(db, "admin_posts"), (snap) => {
+            const fsPosts = [];
+            snap.forEach(d => fsPosts.push({ id: d.id, ...d.data() }));
+            mergeAdminPosts(fsPosts);
+        }, (err) => {
+            console.warn("Admin posts listener notice:", err?.message);
+            mergeAdminPosts([]);
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("nit_dash_theme");
+        if (savedTheme && savedTheme !== "crimson") {
+            document.body.classList.add("theme-" + savedTheme);
+            document.querySelectorAll(".swatch-btn").forEach(b => {
+                b.classList.remove("active");
+                const onClickAttr = b.getAttribute("onclick") || "";
+                if (onClickAttr.includes(`'${savedTheme}'`)) b.classList.add("active");
+            });
+        }
+        const savedLight = localStorage.getItem("nit_light_mode") === "1";
+        if (savedLight) {
+            document.body.classList.add("light-mode");
+        }
+        updateLightDarkButton(savedLight);
+
+        const savedCred = JSON.parse(localStorage.getItem("nit_saved_login") || "null");
+        if (savedCred && savedCred.user) {
+            document.getElementById("auth-user").value = savedCred.user;
+            document.getElementById("auth-pass").value = savedCred.pass || "";
+            document.getElementById("remember-chk").checked = true;
+        }
+
+        mergeAdminPosts([]);
+        startGlobalAdminPostsListener();
+    });
+
+    window.speakWelcomeSystem = function() {
+        try {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance("Welcome To NIT SYSTEM Key");
+            utter.lang = "en-US";
+            utter.rate = 0.96;
+            utter.pitch = 1.05;
+            utter.volume = 1.0;
+
+            const voices = window.speechSynthesis.getVoices();
+            const preferred = voices.find(v => /en/i.test(v.lang) && /female|zira|aria|google/i.test(v.name))
+                           || voices.find(v => /en/i.test(v.lang));
+            if (preferred) utter.voice = preferred;
+            window.speechSynthesis.speak(utter);
+        } catch (err) {
+            console.warn("Speech synthesis notice:", err);
+        }
+    };
+
+    window.replayWelcomeVoice = function() {
+        speakWelcomeSystem();
+    };
+
+    window.showToast = function(msg, type = "ok") {
+        const box = document.getElementById("toast-container");
+        if (!box) return;
+        const el = document.createElement("div");
+        el.className = "toast-msg" + (type === "warn" ? " warn" : type === "err" ? " err" : "");
+        const icon = type === "err" ? "✕" : type === "warn" ? "!" : "✓";
+        el.innerHTML = `<span style="font-weight:900;">${icon}</span><span>${msg}</span>`;
+        box.appendChild(el);
+        setTimeout(() => {
+            el.classList.add("closing");
+            setTimeout(() => el.remove(), 240);
+        }, 3200);
+    };
+
+    window.openInfoModal = function(title, body) {
+        document.getElementById("info-modal-title").innerText = title;
+        document.getElementById("info-modal-body").innerText = body;
+        document.getElementById("info-modal").classList.remove("hidden");
+    };
+
+    window.openPayModal = function() {
+        document.getElementById("pay-modal").classList.remove("hidden");
+    };
+
+    window.selectPriceTier = function(price, quota, cardEl) {
+        document.querySelectorAll(".price-tier-card").forEach(c => c.classList.remove("selected"));
+        if (cardEl) cardEl.classList.add("selected");
+        document.getElementById("selected-tier-summary").innerText = `$${price} — បង្កើតបាន ${quota} ដង`;
+    };
+
+    let isSignUpMode = false;
+    let currentAccount = null;
+    let vipRemainingQuota = 0;
+    let myApps = [];
+    let selectedApp = null;
+    let myKeys = [];
+    let appUsers = [];
+    let appTokens = [];
+    let appWebhooks = [];
+
+    function isAdminAccount(email) {
+        return (email || "").toLowerCase().trim() === ADMIN_EMAIL;
+    }
+
+    function getUsedCreateCount() {
+        if (!currentAccount) return 0;
+        return parseInt(localStorage.getItem("nit_free_used_" + currentAccount.uid) || "0", 10);
+    }
+
+    function getRemainingFreeCount() {
+        return Math.max(0, FREE_QUOTA_LIMIT - getUsedCreateCount());
+    }
+
+    function consumeCreateQuotaOrBlock(actionLabel) {
+        if (!currentAccount) {
+            showToast("សូមចូលគណនីជាមុនសិន!", "warn");
+            return false;
+        }
+        if (isAdminAccount(currentAccount.email)) {
+            return true;
+        }
+        if (vipRemainingQuota > 0) {
+            vipRemainingQuota -= 1;
+            updatePlanUI();
+            return true;
+        }
+        const remFree = getRemainingFreeCount();
+        if (remFree > 0) {
+            const nextUsed = getUsedCreateCount() + 1;
+            localStorage.setItem("nit_free_used_" + currentAccount.uid, String(nextUsed));
+            const leftNow = FREE_QUOTA_LIMIT - nextUsed;
+            updatePlanUI();
+            showToast(`Free Get Key / Create (${actionLabel}) — នៅសល់ ${leftNow} ដង (ពីចំនួន 13 ដង)`, "ok");
+            return true;
+        }
+        showToast("អ្នកបានប្រើប្រាស់គ្រប់ 13 ដងហើយ! សូមបង់ប្រាក់ទិញ VIP ($5/$10/$20)", "warn");
+        openPayModal();
+        return false;
+    }
+
+    function updatePlanUI() {
+        const isAdmin = currentAccount && isAdminAccount(currentAccount.email);
+        const remFree = getRemainingFreeCount();
+
+        if (isAdmin) {
+            document.getElementById("access-status-text").innerText = "Admin Free / Unlimited";
+            document.getElementById("access-status-text").style.color = "var(--accent-green)";
+            document.getElementById("header-role").innerText = "Admin • Free Unlimited";
+            document.getElementById("stat-quota-left").innerText = "∞";
+            document.getElementById("stat-quota-label").innerText = "Unlimited Quota";
+            document.getElementById("stat-plan-badge").innerText = "ADMIN";
+            document.getElementById("stat-plan-badge").style.color = "var(--accent-green)";
+            document.getElementById("stat-plan-sub").innerText = "Free Unlimited";
+            document.getElementById("sub-plan-detail").innerText = "Admin Free / Unlimited (akbro7282@gmail.com)";
+        } else if (vipRemainingQuota > 0) {
+            document.getElementById("access-status-text").innerText = `VIP Active (${vipRemainingQuota} Left)`;
+            document.getElementById("access-status-text").style.color = "var(--accent-green)";
+            document.getElementById("header-role").innerText = `VIP • ${vipRemainingQuota} Left`;
+            document.getElementById("stat-quota-left").innerText = String(vipRemainingQuota);
+            document.getElementById("stat-quota-label").innerText = "VIP Uses Left";
+            document.getElementById("stat-plan-badge").innerText = "VIP";
+            document.getElementById("stat-plan-badge").style.color = "var(--accent-green)";
+            document.getElementById("stat-plan-sub").innerText = `${vipRemainingQuota} Uses Left`;
+            document.getElementById("sub-plan-detail").innerText = `VIP Active (${vipRemainingQuota} uses remaining)`;
+        } else {
+            document.getElementById("access-status-text").innerText = `Free Quota: ${remFree} / ${FREE_QUOTA_LIMIT}`;
+            document.getElementById("access-status-text").style.color = remFree > 0 ? "var(--accent-green)" : "var(--accent-orange)";
+            document.getElementById("header-role").innerText = remFree > 0 ? `Free (${remFree}/13 Left)` : "Limit Reached (Pay VIP)";
+            document.getElementById("stat-quota-left").innerText = `${remFree} / ${FREE_QUOTA_LIMIT}`;
+            document.getElementById("stat-quota-label").innerText = "Free Quota Left";
+            document.getElementById("stat-plan-badge").innerText = remFree > 0 ? `FREE ${remFree}` : "PAY VIP";
+            document.getElementById("stat-plan-badge").style.color = remFree > 0 ? "var(--accent-green)" : "var(--accent-orange)";
+            document.getElementById("stat-plan-sub").innerText = remFree > 0 ? "13 Free Uses Allowed" : "$5 / $10 / $20 Required";
+            document.getElementById("sub-plan-detail").innerText = `Free Remaining: ${remFree} / ${FREE_QUOTA_LIMIT} uses`;
+        }
+
+        const upBtn = document.getElementById("upgrade-top-btn");
+        if (upBtn) upBtn.style.display = isAdmin ? "none" : "inline-flex";
+
+        const adminNav = document.getElementById("nav-admin-studio");
+        if (adminNav) {
+            if (isAdmin) adminNav.classList.remove("hidden");
+            else adminNav.classList.add("hidden");
+        }
+    }
+
+    function makeUserId(raw) {
+        try {
+            return "usr_" + btoa(unescape(encodeURIComponent(raw.toLowerCase().trim()))).replace(/[^a-zA-Z0-9]/g, "").substring(0, 20);
+        } catch (_) {
+            return "usr_" + raw.toLowerCase().trim().replace(/[^a-zA-Z0-9]/g, "").substring(0, 20);
+        }
+    }
+
+    window.copyTextById = function(elId) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const text = (el.value !== undefined && el.tagName === "TEXTAREA") ? el.value : el.innerText;
+        navigator.clipboard?.writeText(text);
+        showToast("បានចម្លងរួចរាល់ (Copied)!", "ok");
+    };
+
+    function refreshApiHub() {
+        const appName = selectedApp ? selectedApp.name : "YOUR_APP_NAME";
+        const ownerId = currentAccount ? currentAccount.uid : "YOUR_OWNER_ID";
+        const secret  = selectedApp ? selectedApp.secret : "YOUR_APP_SECRET";
+        const ver     = selectedApp ? selectedApp.version : "1.0";
+
+        const code = `// NIT SYSTEM Key API (Copy & Use in Your Application)
+#pragma once
+#include <string>
+
+namespace NitSystemKeyAPI {
+    constexpr const char* PROJECT_ID = "nit-key-system";
+    constexpr const char* APP_NAME   = "${appName}";
+    constexpr const char* OWNER_ID   = "${ownerId}";
+    constexpr const char* APP_SECRET = "${secret}";
+    constexpr const char* APP_VER    = "${ver}";
+    constexpr const char* BASE_URL   = "https://firestore.googleapis.com/v1/projects/nit-key-system/databases/(default)/documents/keys/";
+
+    inline std::string getKeyEndpoint(const std::string& licenseKey) {
+        return std::string(BASE_URL) + licenseKey;
+    }
+}`;
+        const box = document.getElementById("api-usage-code");
+        if (box) box.value = code;
+    }
+
+    window.downloadApiHeader = function() {
+        const content = document.getElementById("api-usage-code")?.value || "";
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "nit_system_key_api.hpp";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("បានទាញយក nit_system_key_api.hpp រួចរាល់!", "ok");
+    };
+
+    window.toggleAuthMode = function() {
+        isSignUpMode = !isSignUpMode;
+        document.getElementById("auth-heading-text").innerText = isSignUpMode ? "CREATE ACCOUNT" : "HELLO AGAIN!";
+        document.getElementById("auth-sub-hint").innerText = isSignUpMode
+            ? "Create your NIT SYSTEM Key account to manage licenses."
+            : "We're glad you're back. Please enter your login details.";
+        document.getElementById("auth-submit-label").innerText = isSignUpMode ? "Create" : "Login";
+        document.getElementById("auth-toggle-label").innerText = isSignUpMode ? "Back to Login" : "Register";
+    };
+
+    window.handleAuthSubmit = function(e) {
+        e.preventDefault();
+        const user = document.getElementById("auth-user").value.trim();
+        const pass = document.getElementById("auth-pass").value;
+        const remember = document.getElementById("remember-chk").checked;
+
+        if (!user || !pass) {
+            showToast("សូមបញ្ចូល Username/Email និង Password!", "warn");
+            return;
+        }
+
+        if (remember) {
+            localStorage.setItem("nit_saved_login", JSON.stringify({ user, pass }));
+        } else {
+            localStorage.removeItem("nit_saved_login");
+        }
+
+        const localUsers = JSON.parse(localStorage.getItem("nit_accounts_v2") || "{}");
+        if (isSignUpMode) {
+            if (localUsers[user]) {
+                showToast("គណនីនេះមានរួចហើយ!", "err");
+                return;
+            }
+            localUsers[user] = pass;
+            localStorage.setItem("nit_accounts_v2", JSON.stringify(localUsers));
+            showToast("បង្កើតគណនីថ្មីជោគជ័យ!", "ok");
+        }
+        loginAsAccount(user, user);
+    };
+
+    window.socialLogin = async function(providerName) {
+        let provider = null;
+        if (providerName === "Google" && auth) {
+            provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+        } else if (providerName === "Apple ID" && auth) {
+            provider = new OAuthProvider("apple.com");
+        } else if (providerName === "Discord" && auth) {
+            provider = new OAuthProvider("oidc.discord");
+        }
+
+        if (provider) {
+            try {
+                const res = await signInWithPopup(auth, provider);
+                const accEmail = res?.user?.email || res?.user?.displayName;
+                const accDisplay = res?.user?.displayName || accEmail;
+                if (accEmail) {
+                    showToast("ភ្ជាប់ " + providerName + " ជោគជ័យ!", "ok");
+                    await loginAsAccount(accEmail, accDisplay);
+                    return;
+                }
+            } catch (err) {
+                console.warn("Popup notice:", err?.code || err?.message);
+            }
+        }
+
+        const inputAcc = prompt(
+            `ភ្ជាប់គណនី ${providerName} (បញ្ចូល Gmail ឬឈ្មោះអាខោន):`,
+            providerName === "Google" ? "akbro7282@gmail.com" : providerName.toLowerCase() + "_user"
+        );
+        if (inputAcc && inputAcc.trim()) {
+            showToast("ចូលប្រើគណនី " + inputAcc.trim(), "ok");
+            await loginAsAccount(inputAcc.trim(), inputAcc.trim());
+        }
+    };
+
+    async function loginAsAccount(identifier, displayName = "") {
+        const uid = makeUserId(identifier);
+        const cleanDisplay = displayName || identifier;
+        const adminFlag = isAdminAccount(identifier);
+        currentAccount = { uid, email: identifier, displayName: cleanDisplay };
+
+        speakWelcomeSystem();
+
+        document.getElementById("auth-screen").classList.add("hidden");
+        document.getElementById("dashboard-screen").classList.remove("hidden");
+
+        document.getElementById("side-email").innerText = identifier;
+        document.getElementById("header-gmail").innerText = identifier;
+        document.getElementById("user-avatar-letter").innerText = (cleanDisplay[0] || "U").toUpperCase();
+        document.getElementById("cred-owner-id").innerText = uid;
+
+        updatePlanUI();
+        refreshApiHub();
+        renderUsersTable();
+        renderTokensTable();
+        renderWebhooksTable();
+        mergeAdminPosts([]);
+        startGlobalAdminPostsListener();
+
+        if (db) {
+            try {
+                await setDoc(doc(db, "users", uid), {
+                    email: identifier,
+                    displayName: cleanDisplay,
+                    ownerId: uid,
+                    isAdmin: adminFlag,
+                    updatedAt: Date.now()
+                }, { merge: true });
+                listenUserData();
+            } catch (dbErr) {
+                console.warn("Firestore notice:", dbErr?.message);
+            }
+        }
+    }
+
+    window.logout = function() {
+        currentAccount = null;
+        vipRemainingQuota = 0;
+        showToast("បានចាកចេញពីគណនី", "warn");
+        document.getElementById("dashboard-screen").classList.add("hidden");
+        document.getElementById("auth-screen").classList.remove("hidden");
+    };
+
+    window.switchSection = function(sec, el) {
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+        if (el) el.classList.add("active");
+
+        [
+            "sec-apps", "sec-licenses", "sec-users", "sec-tokens",
+            "sec-subscriptions", "sec-webhooks", "sec-settings",
+            "sec-api-hub", "sec-new-video-admin", "sec-contacts",
+            "sec-ai-reply", "sec-admin-studio"
+        ].forEach(id => {
+            document.getElementById(id)?.classList.add("hidden");
+        });
+
+        const titles = {
+            apps: "Manage Applications",
+            licenses: "Licenses Management",
+            users: "Users Management",
+            tokens: "Access Tokens",
+            subscriptions: "Subscriptions & Billing",
+            webhooks: "Webhooks",
+            settings: "Application Settings",
+            "api-hub": "NIT SYSTEM Key API",
+            "new-video-admin": "NEW VIDEO Admin",
+            contacts: "Contacts & Support",
+            "ai-reply": "NIT SYSTEM AI Assistant",
+            "admin-studio": "Admin Studio (Post Video & News)"
+        };
+        document.getElementById("page-title").innerText = titles[sec] || "NIT SYSTEM Key";
+        document.getElementById("sec-" + sec)?.classList.remove("hidden");
+        if (sec === "api-hub") refreshApiHub();
+        if (sec === "admin-studio" || sec === "new-video-admin") renderAdminAndNewVideoFeeds();
+    };
+
+    window.createAppDirect = async function() {
+        if (!consumeCreateQuotaOrBlock("Create App")) return;
+
+        const appName = document.getElementById("app-name-input").value.trim();
+        const appVer = document.getElementById("app-ver-input").value.trim() || "1.0";
+        if (!appName) return showToast("សូមបញ្ចូល APPLICATION NAME!", "warn");
+
+        const appId = "app_" + Date.now();
+        const secret = "NIT_SEC_" + Math.random().toString(36).substring(2, 14).toUpperCase();
+        const newAppObj = {
+            id: appId,
+            ownerId: currentAccount.uid,
+            ownerEmail: currentAccount.email,
+            name: appName,
+            version: appVer,
+            secret: secret,
+            paused: false,
+            approved: true,
+            createdAt: Date.now()
+        };
+
+        if (db) {
+            try { await setDoc(doc(db, "apps", appId), newAppObj); } catch (_) {}
+        }
+        if (!myApps.some(a => a.id === appId)) {
+            myApps.push(newAppObj);
+            selectAppCard(newAppObj);
+            renderAppsList();
+        }
+        document.getElementById("app-name-input").value = "";
+        showToast(`បានបង្កើត Application '${appName}' ជោគជ័យ!`, "ok");
+    };
+
+    window.selectAppCard = function(appObj) {
+        selectedApp = appObj;
+        document.getElementById("top-app-name").innerText = appObj.name;
+        document.getElementById("cred-app-name").innerText = appObj.name;
+        document.getElementById("cred-owner-id").innerText = appObj.ownerId || currentAccount?.uid || "-";
+        document.getElementById("cred-app-secret").innerText = appObj.secret;
+        document.getElementById("cred-app-ver").innerText = appObj.version;
+        document.getElementById("lic-selected-app").innerText = appObj.name;
+        refreshApiHub();
+        renderAppsList();
+    };
+
+    window.refreshSelectedAppSecret = async function() {
+        if (!selectedApp) return showToast("សូមជ្រើសរើស Application ជាមុនសិន!", "warn");
+        const newSecret = "NIT_SEC_" + Math.random().toString(36).substring(2, 14).toUpperCase();
+        if (db) {
+            try { await updateDoc(doc(db, "apps", selectedApp.id), { secret: newSecret }); } catch (_) {}
+        }
+        selectedApp.secret = newSecret;
+        document.getElementById("cred-app-secret").innerText = newSecret;
+        refreshApiHub();
+        showToast("បានប្តូរ Application Secret ថ្មីរួចរាល់!", "ok");
+    };
+
+    window.renameApp = async function(appId, oldName) {
+        const nextName = prompt("New Application Name:", oldName);
+        if (nextName && nextName.trim()) {
+            if (db) {
+                try { await updateDoc(doc(db, "apps", appId), { name: nextName.trim() }); } catch (_) {}
+            }
+            myApps = myApps.map(a => a.id === appId ? { ...a, name: nextName.trim() } : a);
+            renderAppsList();
+            showToast("បានប្តូរឈ្មោះ App រួចរាល់!", "ok");
+        }
+    };
+
+    window.togglePauseApp = async function(appId, curPaused) {
+        if (db) {
+            try { await updateDoc(doc(db, "apps", appId), { paused: !curPaused }); } catch (_) {}
+        }
+        myApps = myApps.map(a => a.id === appId ? { ...a, paused: !curPaused } : a);
+        renderAppsList();
+        showToast(!curPaused ? "បានផ្អាក App (Paused)" : "បានដំណើរការ App ឡើងវិញ", "warn");
+    };
+
+    window.deleteAppDoc = async function(appId, appName) {
+        if (confirm("Delete Application " + appName + "?")) {
+            if (db) {
+                try { await deleteDoc(doc(db, "apps", appId)); } catch (_) {}
+            }
+            myApps = myApps.filter(a => a.id !== appId);
+            if (selectedApp && selectedApp.id === appId) selectedApp = null;
+            renderAppsList();
+            showToast("បានលុប App " + appName, "err");
+        }
+    };
+
+    function renderAppsList() {
+        const box = document.getElementById("my-apps-list");
+        const activeCount = myApps.filter(a => !a.paused).length;
+        const pausedCount = myApps.filter(a => !!a.paused).length;
+        document.getElementById("stat-apps").innerText = myApps.length;
+        document.getElementById("stat-active-apps").innerText = activeCount;
+        document.getElementById("stat-paused-apps").innerText = pausedCount;
+
+        if (myApps.length === 0) {
+            box.innerHTML = `<p style="color:var(--text-muted);font-size:13px;">មិនទាន់មាន Application ទេ។</p>`;
+            return;
+        }
+
+        box.innerHTML = myApps.map(a => {
+            const isSel = selectedApp && selectedApp.id === a.id;
+            const isPaused = !!a.paused;
+            return `
+                <div class="app-box-card ${isSel ? 'selected' : ''}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <strong style="font-size:15px;">${a.name}</strong>
+                        <span class="badge ${isPaused ? 'b-pending' : 'b-active'}">${isPaused ? 'PAUSED' : 'ACTIVE'}</span>
+                    </div>
+                    <div style="display:flex;gap:28px;margin-top:10px;font-size:12.5px;color:var(--text-muted);">
+                        <div>App Version: <strong style="color:var(--text-main);">${a.version || "1.0"}</strong></div>
+                        <div>Application Standing: <strong style="color:var(--accent-green);">Good</strong></div>
+                    </div>
+                    <div class="app-actions-row">
+                        <button class="fire-btn btn-green btn-sm" onclick='selectAppCard(${JSON.stringify(a)})'>Selected</button>
+                        <button class="fire-btn btn-blue btn-sm" onclick="renameApp('${a.id}', '${a.name.replace(/'/g, "\\'")}')">Rename</button>
+                        <button class="fire-btn btn-orange btn-sm" onclick="togglePauseApp('${a.id}', ${isPaused})">${isPaused ? 'Unpause' : 'Pause'}</button>
+                        <button class="fire-btn btn-red btn-sm" onclick="deleteAppDoc('${a.id}', '${a.name.replace(/'/g, "\\'")}')">Delete</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    window.createLicenseKey = async function() {
+        if (!selectedApp) return showToast("សូមជ្រើសរើស Application ជាមុនសិន!", "warn");
+        if (!consumeCreateQuotaOrBlock("Get Key")) return;
+
+        let code = document.getElementById("new-key-code").value.trim().toUpperCase();
+        if (!code) {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            const r = (n) => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+            code = `NIT-${r(4)}-${r(4)}`;
+        }
+        const note = document.getElementById("new-key-note").value.trim() || "-";
+        const days = parseInt(document.getElementById("new-key-days").value, 10);
+        const now = Date.now();
+        const expiresAt = days > 0 ? now + days * 24 * 60 * 60 * 1000 : 0;
+
+        const keyObj = {
+            ownerId: currentAccount.uid,
+            ownerEmail: currentAccount.email,
+            appId: selectedApp.id,
+            appName: selectedApp.name,
+            appSecret: selectedApp.secret,
+            appVersion: selectedApp.version,
+            active: true,
+            note,
+            hwid: "",
+            createdAt: now,
+            expiresAt
+        };
+
+        if (db) {
+            try { await setDoc(doc(db, "keys", code), keyObj); } catch (_) {}
+        }
+        if (!myKeys.some(k => k.id === code)) {
+            myKeys.push({ id: code, data: keyObj });
+            renderMyKeys();
+        }
+        document.getElementById("new-key-code").value = "";
+        document.getElementById("new-key-note").value = "";
+        showToast("បានបង្កើត Key: " + code, "ok");
+    };
+
+    window.toggleKeyActive = async function(keyId, cur) {
+        if (db) {
+            try { await updateDoc(doc(db, "keys", keyId), { active: !cur }); } catch (_) {}
+        }
+        myKeys = myKeys.map(k => k.id === keyId ? { ...k, data: { ...k.data, active: !cur } } : k);
+        renderMyKeys();
+        showToast(!cur ? "បានបើក Key " + keyId : "បានបិទ Key " + keyId, "ok");
+    };
+
+    window.resetKeyHwid = async function(keyId) {
+        if (db) {
+            try { await updateDoc(doc(db, "keys", keyId), { hwid: "" }); } catch (_) {}
+        }
+        myKeys = myKeys.map(k => k.id === keyId ? { ...k, data: { ...k.data, hwid: "" } } : k);
+        renderMyKeys();
+        showToast("បាន Reset HWID សម្រាប់ " + keyId, "ok");
+    };
+
+    window.deleteKeyDoc = async function(keyId) {
+        if (confirm("Delete Key " + keyId + "?")) {
+            if (db) {
+                try { await deleteDoc(doc(db, "keys", keyId)); } catch (_) {}
+            }
+            myKeys = myKeys.filter(k => k.id !== keyId);
+            renderMyKeys();
+            showToast("បានលុប Key " + keyId, "err");
+        }
+    };
+
+    function renderMyKeys() {
+        const tbody = document.getElementById("my-keys-tbody");
+        document.getElementById("stat-keys").innerText = myKeys.length;
+        if (myKeys.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No keys found for this account</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = myKeys.map(k => {
+            const d = k.data;
+            const expText = !d.expiresAt ? "Lifetime" : new Date(d.expiresAt).toLocaleString();
+            return `
+                <tr>
+                    <td><span class="key-pill" onclick="navigator.clipboard?.writeText('${k.id}');showToast('Copied Key: ${k.id}','ok')">${k.id}</span></td>
+                    <td>${d.appName || "-"}</td>
+                    <td>${d.note || "-"}</td>
+                    <td><span class="badge ${d.active !== false ? 'b-active' : 'b-off'}">${d.active !== false ? 'Active' : 'Disabled'}</span></td>
+                    <td>${expText}</td>
+                    <td>${d.hwid ? d.hwid.substring(0, 14) + "..." : "Unbound"}</td>
+                    <td>
+                        <button class="fire-btn btn-orange btn-sm" onclick="resetKeyHwid('${k.id}')">Reset HWID</button>
+                        <button class="fire-btn ${d.active !== false ? 'btn-red' : 'btn-green'} btn-sm" onclick="toggleKeyActive('${k.id}', ${d.active !== false})">${d.active !== false ? 'Disable' : 'Enable'}</button>
+                        <button class="fire-btn btn-red btn-sm" onclick="deleteKeyDoc('${k.id}')">Del</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function storeKey(name) {
+        return "nit_" + name + "_" + (currentAccount?.uid || "guest");
+    }
+
+    window.addAppUser = function() {
+        const u = document.getElementById("new-user-name").value.trim();
+        const hwid = document.getElementById("new-user-hwid").value.trim() || "Unbound";
+        const sub = document.getElementById("new-user-sub").value;
+        if (!u) return showToast("សូមបញ្ចូល Username!", "warn");
+        appUsers.push({ id: "u_" + Date.now(), username: u, hwid, sub, active: true });
+        localStorage.setItem(storeKey("users"), JSON.stringify(appUsers));
+        document.getElementById("new-user-name").value = "";
+        document.getElementById("new-user-hwid").value = "";
+        renderUsersTable();
+        showToast("បានបន្ថែម User: " + u, "ok");
+    };
+
+    window.delAppUser = function(id) {
+        appUsers = appUsers.filter(x => x.id !== id);
+        localStorage.setItem(storeKey("users"), JSON.stringify(appUsers));
+        renderUsersTable();
+        showToast("បានលុប User រួចរាល់", "warn");
+    };
+
+    function renderUsersTable() {
+        appUsers = JSON.parse(localStorage.getItem(storeKey("users")) || "[]");
+        const tb = document.getElementById("users-tbody");
+        if (!appUsers.length) {
+            tb.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No users yet</td></tr>`;
+            return;
+        }
+        tb.innerHTML = appUsers.map(u => `
+            <tr>
+                <td><strong>${u.username}</strong></td>
+                <td>${u.sub}</td>
+                <td>${u.hwid}</td>
+                <td><span class="badge b-active">Active</span></td>
+                <td><button class="fire-btn btn-red btn-sm" onclick="delAppUser('${u.id}')">Delete</button></td>
+            </tr>
+        `).join("");
+    }
+
+    window.createAccessToken = function() {
+        const label = document.getElementById("token-label").value.trim() || "API Token";
+        const days = parseInt(document.getElementById("token-days").value, 10);
+        const tok = "NIT_TOK_" + Math.random().toString(36).substring(2, 16).toUpperCase();
+        appTokens.push({ token: tok, label, exp: Date.now() + days * 86400000 });
+        localStorage.setItem(storeKey("tokens"), JSON.stringify(appTokens));
+        document.getElementById("token-label").value = "";
+        renderTokensTable();
+        showToast("បានបង្កើត Token ថ្មី!", "ok");
+    };
+
+    window.delToken = function(tok) {
+        appTokens = appTokens.filter(t => t.token !== tok);
+        localStorage.setItem(storeKey("tokens"), JSON.stringify(appTokens));
+        renderTokensTable();
+        showToast("បានលុប Token", "warn");
+    };
+
+    function renderTokensTable() {
+        appTokens = JSON.parse(localStorage.getItem(storeKey("tokens")) || "[]");
+        const tb = document.getElementById("tokens-tbody");
+        if (!appTokens.length) {
+            tb.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No tokens created</td></tr>`;
+            return;
+        }
+        tb.innerHTML = appTokens.map(t => `
+            <tr>
+                <td><span class="key-pill" onclick="navigator.clipboard?.writeText('${t.token}');showToast('Copied Token!','ok')">${t.token}</span></td>
+                <td>${t.label}</td>
+                <td>${new Date(t.exp).toLocaleDateString()}</td>
+                <td><button class="fire-btn btn-red btn-sm" onclick="delToken('${t.token}')">Revoke</button></td>
+            </tr>
+        `).join("");
+    }
+
+    window.saveWebhook = function() {
+        const name = document.getElementById("webhook-name").value.trim();
+        const url = document.getElementById("webhook-url").value.trim();
+        if (!name || !url) return showToast("សូមបំពេញ Webhook Name និង URL!", "warn");
+        appWebhooks.push({ id: "wh_" + Date.now(), name, url });
+        localStorage.setItem(storeKey("webhooks"), JSON.stringify(appWebhooks));
+        document.getElementById("webhook-name").value = "";
+        document.getElementById("webhook-url").value = "";
+        renderWebhooksTable();
+        showToast("បានរក្សាទុក Webhook រួចរាល់!", "ok");
+    };
+
+    window.delWebhook = function(id) {
+        appWebhooks = appWebhooks.filter(w => w.id !== id);
+        localStorage.setItem(storeKey("webhooks"), JSON.stringify(appWebhooks));
+        renderWebhooksTable();
+        showToast("បានលុប Webhook", "warn");
+    };
+
+    function renderWebhooksTable() {
+        appWebhooks = JSON.parse(localStorage.getItem(storeKey("webhooks")) || "[]");
+        const tb = document.getElementById("webhooks-tbody");
+        if (!appWebhooks.length) {
+            tb.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">No webhooks saved</td></tr>`;
+            return;
+        }
+        tb.innerHTML = appWebhooks.map(w => `
+            <tr>
+                <td><strong>${w.name}</strong></td>
+                <td style="font-family:monospace;font-size:12px;">${w.url}</td>
+                <td><button class="fire-btn btn-red btn-sm" onclick="delWebhook('${w.id}')">Delete</button></td>
+            </tr>
+        `).join("");
+    }
+
+    window.saveAppSettings = function() {
+        const cfg = {
+            hwidLock: document.getElementById("set-hwid-lock").checked,
+            versionCheck: document.getElementById("set-version-check").checked,
+            antiDebug: document.getElementById("set-anti-debug").checked
+        };
+        localStorage.setItem(storeKey("settings"), JSON.stringify(cfg));
+        showToast("បានរក្សាទុក Settings ជោគជ័យ!", "ok");
+    };
+
+    /* ================= ADMIN STUDIO & NEW VIDEO ADMIN (CROSS-USER SYNC) ================= */
+    let selectedAdminFile = null;
+    let selectedAdminObjectUrl = null;
+    let selectedAdminCompressedDataUrl = null;
+    let selectedAdminMediaType = null;
+
+    function compressImageToDataUrl(file, maxWidth = 800, quality = 0.72) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+                    canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL("image/jpeg", quality));
+                };
+                img.onerror = () => resolve(null);
+                img.src = ev.target.result;
+            };
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(file);
+        });
+    }
+
+    window.handleAdminMediaSelect = async function(e) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        if (selectedAdminObjectUrl) {
+            URL.revokeObjectURL(selectedAdminObjectUrl);
+        }
+        selectedAdminFile = file;
+        selectedAdminMediaType = file.type.startsWith("video/") ? "video" : "image";
+        selectedAdminObjectUrl = URL.createObjectURL(file);
+        selectedAdminCompressedDataUrl = null;
+
+        const infoEl = document.getElementById("admin-selected-file-info");
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+        if (infoEl) {
+            infoEl.innerText = `📎 បានជ្រើសរើស៖ ${file.name} (${sizeMB} MB)`;
+        }
+
+        if (selectedAdminMediaType === "image") {
+            selectedAdminCompressedDataUrl = await compressImageToDataUrl(file, 760, 0.7);
+        }
+    };
+
+    function mergeAdminPosts(firestorePosts) {
+        const localSaved = JSON.parse(localStorage.getItem("nit_admin_posts_meta") || "[]");
+        const combinedMap = new Map();
+
+        [...firestorePosts, ...localSaved, ...adminPostsList].forEach(p => {
+            if (!p || !p.id) return;
+            const existing = combinedMap.get(p.id) || {};
+            const liveUrl = sessionMediaUrlMap.get(p.id);
+            combinedMap.set(p.id, {
+                ...existing,
+                ...p,
+                mediaUrl: liveUrl || p.videoUrl || p.mediaData || p.mediaUrl || existing.mediaUrl || existing.mediaData || null
+            });
+        });
+
+        adminPostsList = Array.from(combinedMap.values()).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderAdminAndNewVideoFeeds();
+    }
+
+    window.publishAdminPost = async function() {
+        if (!currentAccount || !isAdminAccount(currentAccount.email)) {
+            return showToast("មុខងារនេះសម្រាប់តែ Admin akbro7282@gmail.com ប៉ុណ្ណោះ!", "err");
+        }
+
+        const title = document.getElementById("admin-post-title").value.trim();
+        const text = document.getElementById("admin-post-text").value.trim();
+        const videoUrl = document.getElementById("admin-video-url").value.trim();
+
+        if (!title && !text && !selectedAdminFile && !videoUrl) {
+            return showToast("សូមបញ្ចូលចំណងជើង សារ Link វីដេអូ ឬជ្រើសរើសឯកសារ!", "warn");
+        }
+
+        const postId = "post_" + Date.now();
+        if (selectedAdminObjectUrl) {
+            sessionMediaUrlMap.set(postId, selectedAdminObjectUrl);
+        }
+
+        const resolvedMediaType = videoUrl ? "video" : (selectedAdminMediaType || null);
+        const syncImageOrUrl = videoUrl || selectedAdminCompressedDataUrl || null;
+
+        const postObj = {
+            id: postId,
+            title: title || (resolvedMediaType === "video" ? "NEW VIDEO Admin" : "Admin Update"),
+            text: text,
+            videoUrl: videoUrl || "",
+            mediaType: resolvedMediaType,
+            fileName: selectedAdminFile ? selectedAdminFile.name : "",
+            mediaUrl: selectedAdminObjectUrl || syncImageOrUrl || null,
+            mediaData: syncImageOrUrl,
+            authorEmail: currentAccount.email,
+            createdAt: new Date().toLocaleString(),
+            createdAtMs: Date.now()
+        };
+
+        try {
+            const safeMeta = { ...postObj };
+            if (safeMeta.mediaData && safeMeta.mediaData.length > 750000) {
+                safeMeta.mediaData = null;
+            }
+            const prevMeta = JSON.parse(localStorage.getItem("nit_admin_posts_meta") || "[]");
+            prevMeta.unshift(safeMeta);
+            localStorage.setItem("nit_admin_posts_meta", JSON.stringify(prevMeta.slice(0, 20)));
+        } catch (_) {}
+
+        if (db) {
+            try {
+                const firestoreDoc = {
+                    id: postObj.id,
+                    title: postObj.title,
+                    text: postObj.text,
+                    videoUrl: postObj.videoUrl,
+                    mediaType: postObj.mediaType,
+                    fileName: postObj.fileName,
+                    mediaData: postObj.mediaData,
+                    authorEmail: postObj.authorEmail,
+                    createdAt: postObj.createdAt,
+                    createdAtMs: postObj.createdAtMs
+                };
+                await setDoc(doc(db, "admin_posts", postId), firestoreDoc);
+                showToast("បានផុសទៅ Firestore & NEW VIDEO Admin ជោគជ័យ!", "ok");
+            } catch (err) {
+                console.warn("Firestore post sync notice:", err?.message);
+                showToast("បានផុសក្នុងម៉ាស៊ីន (ពិនិត្យ Firestore Rules បើភ្ញៀវឆ្លង Device មិនឃើញ)", "warn");
+            }
+        }
+
+        adminPostsList.unshift(postObj);
+        mergeAdminPosts(adminPostsList);
+
+        document.getElementById("admin-post-title").value = "";
+        document.getElementById("admin-post-text").value = "";
+        document.getElementById("admin-video-url").value = "";
+        document.getElementById("admin-media-file").value = "";
+        document.getElementById("admin-selected-file-info").innerText = "";
+        selectedAdminFile = null;
+        selectedAdminObjectUrl = null;
+        selectedAdminCompressedDataUrl = null;
+        selectedAdminMediaType = null;
+    };
+
+    window.deleteAdminPost = async function(postId) {
+        if (!currentAccount || !isAdminAccount(currentAccount.email)) {
+            return showToast("សម្រាប់តែ Admin ប៉ុណ្ណោះ!", "err");
+        }
+        adminPostsList = adminPostsList.filter(p => p.id !== postId);
+        sessionMediaUrlMap.delete(postId);
+
+        const prevMeta = JSON.parse(localStorage.getItem("nit_admin_posts_meta") || "[]").filter(p => p.id !== postId);
+        localStorage.setItem("nit_admin_posts_meta", JSON.stringify(prevMeta));
+
+        if (db) {
+            try { await deleteDoc(doc(db, "admin_posts", postId)); } catch (_) {}
+        }
+        renderAdminAndNewVideoFeeds();
+        showToast("បានលុបការបង្ហោះ", "warn");
+    };
+
+    function buildPostCardHtml(p, canDelete) {
+        const src = p.videoUrl || p.mediaUrl || p.mediaData;
+        let mediaHtml = "";
+        if (src && p.mediaType === "video") {
+            mediaHtml = `<video src="${src}" controls playsinline></video>`;
+        } else if (src) {
+            mediaHtml = `<img src="${src}" alt="Admin Media">`;
+        } else if (p.fileName) {
+            mediaHtml = `<div style="margin-top:8px;font-size:12px;color:var(--accent-orange);">🎬 វីដេអូ៖ ${p.fileName}</div>`;
+        }
+
+        const badgeHtml = p.mediaType === "video"
+            ? `<span class="badge b-active" style="margin-left:8px;">NEW VIDEO</span>`
+            : `<span class="badge b-pending" style="margin-left:8px;">ADMIN POST</span>`;
+
+        return `
+            <div class="admin-post-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div>
+                        <strong style="font-size:15px;">${p.title}</strong>${badgeHtml}
+                        <div style="font-size:11px;color:var(--text-muted);">${p.createdAt || ""} • ${p.authorEmail || "Admin"}</div>
+                    </div>
+                    ${canDelete ? `<button class="fire-btn btn-red btn-sm" onclick="deleteAdminPost('${p.id}')">លុប</button>` : ""}
+                </div>
+                ${p.text ? `<p style="margin-top:8px;font-size:13.5px;line-height:1.5;">${p.text}</p>` : ""}
+                ${mediaHtml}
+            </div>
+        `;
+    }
+
+    function renderAdminAndNewVideoFeeds() {
+        const isAdmin = currentAccount && isAdminAccount(currentAccount.email);
+        const studioFeed = document.getElementById("admin-posts-feed");
+        const videoFeed = document.getElementById("new-video-admin-feed");
+        const badgeEl = document.getElementById("new-video-badge");
+
+        if (badgeEl) {
+            badgeEl.innerText = String(adminPostsList.length || 0);
+        }
+
+        if (studioFeed) {
+            studioFeed.innerHTML = adminPostsList.length
+                ? adminPostsList.map(p => buildPostCardHtml(p, isAdmin)).join("")
+                : `<p style="color:var(--text-muted);font-size:13px;">មិនទាន់មានវីដេអូ ឬសារដែលបានបង្ហោះទេ។</p>`;
+        }
+
+        if (videoFeed) {
+            videoFeed.innerHTML = adminPostsList.length
+                ? adminPostsList.map(p => buildPostCardHtml(p, isAdmin)).join("")
+                : `<p style="color:var(--text-muted);font-size:13px;">មិនទាន់មានវីដេអូថ្មីពី Admin នៅឡើយទេ។</p>`;
+        }
+    }
+
+    /* ================= AI CHAT & KHMER VOICE REPLY / REPEAT ================= */
+    let pendingChatImgDataUrl = null;
+    let recognition = null;
+    let isListening = false;
+
+    window.handleChatImageSelect = function(e) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            pendingChatImgDataUrl = ev.target.result;
+            document.getElementById("pending-img-name").innerText = file.name;
+            document.getElementById("pending-img-bar").classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+    };
+
+    window.clearChatImage = function() {
+        pendingChatImgDataUrl = null;
+        document.getElementById("chat-img-input").value = "";
+        document.getElementById("pending-img-bar").classList.add("hidden");
+    };
+
+    window.speakKhmerMessage = function(khmerText) {
+        try {
+            if (!("speechSynthesis" in window)) {
+                showToast("Browser មិនគាំទ្រការនិយាយសំឡេងទេ!", "warn");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const cleanText = String(khmerText || "")
+                .replace(/<[^>]*>/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+            if (!cleanText) return;
+
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = "km-KH";
+            utter.rate = 0.95;
+            utter.pitch = 1.0;
+            utter.volume = 1.0;
+
+            const voices = window.speechSynthesis.getVoices();
+            const kmVoice = voices.find(v => /^km/i.test(v.lang) || /khmer|cambodia/i.test(v.name));
+            if (kmVoice) utter.voice = kmVoice;
+
+            window.speechSynthesis.speak(utter);
+        } catch (err) {
+            console.warn("Khmer TTS notice:", err);
+        }
+    };
+
+    window.toggleVoiceInput = function() {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+            showToast("Browser របស់អ្នកមិនទាន់គាំទ្រការនិយាយសំឡេងទេ!", "warn");
+            return;
+        }
+        if (isListening && recognition) {
+            recognition.stop();
+            return;
+        }
+        recognition = new SpeechRec();
+        recognition.lang = "km-KH";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        const btn = document.getElementById("voice-mic-btn");
+        recognition.onstart = () => {
+            isListening = true;
+            btn.innerText = "🛑 កំពុងស្តាប់...";
+            showToast("សូមនិយាយជាភាសាខ្មែរឥឡូវនេះ...", "ok");
+        };
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById("ai-chat-input").value = transcript;
+            sendAiChatMessage(true);
+        };
+        recognition.onerror = () => {
+            showToast("មិនអាចចាប់សំឡេងបានទេ សូមសាកម្តងទៀត!", "warn");
+        };
+        recognition.onend = () => {
+            isListening = false;
+            btn.innerText = "🎤 និយាយ";
+        };
+        recognition.start();
+    };
+
+    function generateSmartAiResponse(userMsg, hasImage, fromVoice) {
+        const q = (userMsg || "").toLowerCase();
+        const buyKeywords = [
+            "ទិញ", "បង់លុយ", "បង់ប្រាក់", "តម្លៃ", "qr", "khqr", "ស្កេន",
+            "buy", "purchase", "price", "pay", "payment", "vip", "upgrade", "plan"
+        ];
+        const wantsToBuy = buyKeywords.some(k => q.includes(k));
+
+        if (wantsToBuy) {
+            return {
+                html: `បាទ/ចាស! តម្លៃកញ្ចប់របស់យើង៖ <strong>$5 = 30 ដង</strong>, <strong>$10 = 60 ដង</strong>, <strong>$20 = 120 ដង</strong>។ សូមស្កេន QR Code (<code>khqr.png</code>) ខាងក្រោមដើម្បីបង់ប្រាក់៖<br>
+                       <img src="khqr.png" alt="KHQR Payment" class="chat-qr-img" onerror="this.alt='khqr.png'">
+                       <div style="margin-top:8px;font-size:12.5px;color:#7dd3fc;">
+                           បន្ទាប់ពីបង់ប្រាក់រួច សូមផ្ញើរូបភាពវិក្កយបត្រមកទីនេះ ឬផ្ញើទៅ Telegram: <a href="https://t.me/nit999k" target="_blank" style="color:#38bdf8;font-weight:700;">https://t.me/nit999k</a> ដើម្បីបើកគណនីជូនភ្លាម!
+                       </div>`,
+                khmerVoice: `តម្លៃកញ្ចប់របស់យើង ប្រាំដុល្លារបានសាមសិបដង ដប់ដុល្លារបានហុកសិបដង និងម្ភៃដុល្លារបានមួយរយម្ភៃដង។ សូមស្កេន QR ដើម្បីបង់ប្រាក់ ហើយផ្ញើវិក្កយបត្រទៅ Telegram nit999k។`
+            };
+        }
+
+        if (hasImage) {
+            return {
+                html: `ខ្ញុំបានទទួលរូបភាពរបស់អ្នករួចរាល់ហើយ! ✅<br>
+                       ប្រសិនបើជារូបភាព <strong>វិក្កយបត្របង់ប្រាក់ KHQR</strong> សូមផ្ញើបន្តទៅកាន់ Telegram របស់ Admin <strong><a href="https://t.me/nit999k" target="_blank" style="color:#38bdf8;">https://t.me/nit999k</a></strong> ដើម្បីពិនិត្យ និងបើកសិទ្ធិប្រើប្រាស់ជូនភ្លាមៗ។`,
+                khmerVoice: `ខ្ញុំបានទទួលរូបភាពរបស់អ្នករួចរាល់ហើយ។ បើជាវិក្កយបត្របង់ប្រាក់ សូមផ្ញើបន្តទៅ Telegram ដើម្បីបើកគណនីជូន។`
+            };
+        }
+
+        if (q.includes("key") || q.includes("បង្កើត")) {
+            return {
+                html: `របៀបបង្កើត Key ក្នុង <strong>NIT SYSTEM Key</strong>៖<br>
+                       1. ចូលទៅ <strong>Manage Apps</strong> → បង្កើត Application រួចចុច <strong>Selected</strong>។<br>
+                       2. ចូលទៅ <strong>Licenses</strong> → ជ្រើសរើសចំនួនថ្ងៃ រួចចុច <strong>+ Create Key</strong> ជាការស្រេច! (ប្រើហ្វ្រីបាន 13 ដង រួចបង់ $5/$10/$20)`,
+                khmerVoice: `ដើម្បីបង្កើត Key សូមចូលទៅ Manage Apps បង្កើត App រួចចុច Selected បន្ទាប់មកចូលទៅ Licenses ហើយចុច Create Key។`
+            };
+        }
+
+        if (q.includes("api") || q.includes("កូដ") || q.includes("c++")) {
+            return {
+                html: `អ្នកអាចចូលទៅម៉ឺនុយ <strong>Get API</strong> នៅខាងឆ្វេង ដើម្បីចម្លង Endpoint URL ឬទាញយកឯកសារ <code>nit_system_key_api.hpp</code> ទៅដាក់ក្នុង Project C++ របស់អ្នកបានភ្លាម។`,
+                khmerVoice: `អ្នកអាចចូលទៅម៉ឺនុយ Get API នៅខាងឆ្វេង ដើម្បីចម្លងកូដ API ឬទាញយកឯកសារប្រើប្រាស់បានភ្លាម។`
+            };
+        }
+
+        if (q.includes("contact") || q.includes("admin") || q.includes("telegram") || q.includes("ទាក់ទង")) {
+            return {
+                html: `អ្នកអាចទាក់ទង Admin ផ្ទាល់តាមរយៈ Telegram៖ <a href="https://t.me/nit999k" target="_blank" style="color:#38bdf8;font-weight:700;">https://t.me/nit999k</a>`,
+                khmerVoice: `អ្នកអាចទាក់ទង Admin ផ្ទាល់តាម Telegram nit999k។`
+            };
+        }
+
+        const repeatPrefix = fromVoice && userMsg ? `អ្នកបាននិយាយថា៖ ${userMsg}។ ` : "";
+        return {
+            html: `${fromVoice && userMsg ? `<div style="margin-bottom:6px;color:var(--accent-green);">🎤 អ្នកបាននិយាយ៖ "<strong>${userMsg}</strong>"</div>` : ""}
+                   ខ្ញុំបានទទួលសារ៖ <em>"${userMsg}"</em> ហើយ។<br>
+                   អ្នកអាចសួរខ្ញុំអំពី <strong>របៀបបង្កើត Key</strong>, <strong>ការយក API</strong>, ឬវាយពាក្យ <strong>"ចង់ទិញ"</strong> ដើម្បីទទួលបាន QR បង់ប្រាក់ (<code>khqr.png</code>)!`,
+            khmerVoice: `${repeatPrefix}ខ្ញុំបានទទួលសាររបស់អ្នកហើយ។ អ្នកអាចសួរអំពីការបង្កើត Key ការយក API ឬនិយាយថា ចង់ទិញ ដើម្បីទទួល QR បង់ប្រាក់។`
+        };
+    }
+
+    window.sendAiChatMessage = function(fromVoice = false) {
+        const input = document.getElementById("ai-chat-input");
+        const box = document.getElementById("ai-chat-box");
+        const text = input.value.trim();
+        const imgData = pendingChatImgDataUrl;
+        const autoRepeatKhmer = document.getElementById("repeat-voice-khmer")?.checked !== false;
+
+        if (!text && !imgData) return;
+
+        const userDiv = document.createElement("div");
+        userDiv.className = "chat-msg user";
+        userDiv.innerHTML = (text ? `<div>${text}</div>` : "") +
+            (imgData ? `<img src="${imgData}" class="chat-upload-preview" alt="Uploaded">` : "");
+        box.appendChild(userDiv);
+
+        input.value = "";
+        clearChatImage();
+        box.scrollTop = box.scrollHeight;
+
+        setTimeout(() => {
+            const reply = generateSmartAiResponse(text, !!imgData, fromVoice);
+            const safeVoiceText = reply.khmerVoice.replace(/'/g, "\\'");
+            const aiDiv = document.createElement("div");
+            aiDiv.className = "chat-msg ai";
+            aiDiv.innerHTML = `
+                <div>${reply.html}</div>
+                <button type="button" class="fire-btn btn-dark btn-sm" style="margin-top:8px;" onclick="speakKhmerMessage('${safeVoiceText}')">
+                    🔊 និយាយតាម / តបសំឡេងខ្មែរ
+                </button>
+            `;
+            box.appendChild(aiDiv);
+            box.scrollTop = box.scrollHeight;
+
+            if (fromVoice || autoRepeatKhmer) {
+                speakKhmerMessage(reply.khmerVoice);
+            }
+        }, 300);
+    };
+
+    function listenUserData() {
+        if (!db || !currentAccount) return;
+
+        onSnapshot(doc(db, "users", currentAccount.uid), (snap) => {
+            if (snap.exists()) {
+                const uData = snap.data();
+                if (typeof uData.vipQuota === "number") {
+                    vipRemainingQuota = uData.vipQuota;
+                } else if (uData.paidActive === true && vipRemainingQuota === 0) {
+                    vipRemainingQuota = 30;
+                }
+                updatePlanUI();
+            }
+        });
+
+        onSnapshot(collection(db, "apps"), (snap) => {
+            myApps = [];
+            snap.forEach(d => {
+                const data = d.data();
+                const belongsToMe = data.ownerId === currentAccount.uid ||
+                    (data.ownerEmail && data.ownerEmail.toLowerCase() === currentAccount.email.toLowerCase()) ||
+                    (!data.ownerId);
+                if (belongsToMe) {
+                    myApps.push({ id: d.id, ...data });
+                }
+            });
+            if (!selectedApp && myApps.length > 0) selectAppCard(myApps[0]);
+            else {
+                refreshApiHub();
+                renderAppsList();
+            }
+        });
+
+        onSnapshot(collection(db, "keys"), (snap) => {
+            myKeys = [];
+            snap.forEach(d => {
+                const data = d.data();
+                const belongsToMe = data.ownerId === currentAccount.uid ||
+                    (data.ownerEmail && data.ownerEmail.toLowerCase() === currentAccount.email.toLowerCase()) ||
+                    (!data.ownerId && !data.ownerEmail);
+                if (belongsToMe) {
+                    myKeys.push({ id: d.id, data });
+                }
+            });
+            renderMyKeys();
+        });
+    }
+</script>
+</body>
+</html>
