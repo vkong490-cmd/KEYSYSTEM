@@ -650,7 +650,7 @@
             border: 1px solid rgba(255,255,255,0.2);
         }
         .chat-qr-img {
-            max-width: 230px;
+            max-width: 210px;
             border-radius: 12px;
             margin-top: 10px;
             border: 2px solid var(--crimson);
@@ -665,26 +665,59 @@
             flex-wrap: wrap;
         }
 
-        .pricing-grid {
+        /* Compact side-by-side price row */
+        .pricing-row-flat {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-            gap: 12px;
-            margin: 16px 0;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0 10px;
         }
-        .price-tier-card {
-            padding: 14px 12px;
-            border-radius: 12px;
+        .price-tier-pill {
+            padding: 8px 6px;
+            border-radius: 9px;
             background: var(--surface-2);
             border: 1px solid var(--border-subtle);
             cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+            text-align: center;
         }
-        .price-tier-card:hover, .price-tier-card.selected {
-            transform: translateY(-2px);
+        .price-tier-pill:hover, .price-tier-pill.selected {
+            transform: translateY(-1px);
             border-color: var(--crimson);
+            background: color-mix(in srgb, var(--crimson) 18%, var(--surface-2));
         }
-        .price-amount { font-size: 22px; font-weight: 900; color: var(--accent-green); }
-        .price-quota { font-size: 13px; font-weight: 700; color: var(--text-main); margin-top: 4px; }
+        .price-amount { font-size: 16px; font-weight: 900; color: var(--accent-green); line-height: 1.2; }
+        .price-quota { font-size: 11px; font-weight: 700; color: var(--text-main); margin-top: 2px; }
+
+        .vip-logo-top {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--crimson);
+            margin: 0 auto 8px;
+            display: block;
+            box-shadow: 0 0 16px rgba(255, 30, 86, 0.45);
+        }
+
+        .qr-countdown-box {
+            margin: 10px auto 12px;
+            padding: 12px;
+            border-radius: 11px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            max-width: 340px;
+        }
+        .qr-generated-img {
+            width: 175px;
+            height: 175px;
+            border-radius: 10px;
+            border: 2px solid var(--crimson);
+            background: #ffffff;
+            padding: 6px;
+            margin: 8px auto;
+            display: block;
+        }
 
         .admin-post-card {
             padding: 14px;
@@ -727,7 +760,7 @@
             backdrop-filter: blur(7px); display: flex; align-items: center; justify-content: center;
             z-index: 9999; padding: 16px;
         }
-        .modal-card { width: 100%; max-width: 560px; padding: 24px; text-align: center; }
+        .modal-card { width: 100%; max-width: 470px; padding: 20px; text-align: center; }
 
         .site-footer {
             background: var(--panel-bg);
@@ -1359,41 +1392,59 @@
     </div>
 </div>
 
-<!-- BUY / UPGRADE VIP PRICING & KHQR MODAL -->
+<!-- BUY / UPGRADE VIP PRICING & PAYWAY QR MODAL -->
 <div id="pay-modal" class="modal-backdrop hidden">
     <div class="modal-card fire-box">
-        <h3 class="lightning-text" style="font-size:20px;margin-bottom:6px;">💎 BUY / UPGRADE VIP KEY QUOTA</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.55;">
-            ជ្រើសរើសកញ្ចប់តម្លៃដើម្បីបង្កើត Key / Application បន្ថែម ហើយស្កេន <strong>KHQR</strong> ខាងក្រោម៖
+        <img src="logo.png" alt="NIT SYSTEM Logo" class="vip-logo-top" onerror="this.style.display='none'">
+        <h3 class="lightning-text" style="font-size:18px;margin-bottom:4px;">BUY / UPGRADE VIP</h3>
+        <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+            ជ្រើសរើសតម្លៃ រួចចុច <strong>បង់ប្រាក់</strong> ដើម្បីបង្កើត QR PayWay (រង់ចាំ ១៥ វិនាទី)
         </p>
 
-        <div class="pricing-grid">
-            <div class="price-tier-card selected" id="tier-5" onclick="selectPriceTier(5, 30, this)">
+        <div class="pricing-row-flat">
+            <div class="price-tier-pill selected" id="tier-5" onclick="selectPriceTier(5, 30, 'https://link.payway.com.kh/ABAPAY7O597264w', this)">
                 <div class="price-amount">$5</div>
-                <div class="price-quota">បង្កើតបាន 30 ដង</div>
-                <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">30 Key / App Uses</div>
+                <div class="price-quota">30 ដង</div>
             </div>
-            <div class="price-tier-card" id="tier-10" onclick="selectPriceTier(10, 60, this)">
+            <div class="price-tier-pill" id="tier-10" onclick="selectPriceTier(10, 60, 'https://link.payway.com.kh/ABAPAYtK597265g', this)">
                 <div class="price-amount">$10</div>
-                <div class="price-quota">បង្កើតបាន 60 ដង</div>
-                <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">60 Key / App Uses</div>
+                <div class="price-quota">60 ដង</div>
             </div>
-            <div class="price-tier-card" id="tier-20" onclick="selectPriceTier(20, 120, this)">
+            <div class="price-tier-pill" id="tier-20" onclick="selectPriceTier(20, 120, 'https://link.payway.com.kh/ABAPAYeE597266v', this)">
                 <div class="price-amount">$20</div>
-                <div class="price-quota">បង្កើតបាន 120 ដង</div>
-                <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">120 Key / App Uses</div>
+                <div class="price-quota">120 ដង</div>
             </div>
         </div>
 
-        <div style="font-size:13px;margin-bottom:10px;color:var(--text-main);">
-            បានជ្រើសរើស៖ <strong id="selected-tier-summary" style="color:var(--crimson-glow);">$5 — បង្កើតបាន 30 ដង</strong>
+        <div style="font-size:12.5px;margin-bottom:10px;color:var(--text-main);">
+            បានជ្រើសរើស៖ <strong id="selected-tier-summary" style="color:var(--crimson-glow);">$5 (30 ដង)</strong>
         </div>
 
-        <img src="khqr.png" alt="KHQR Payment" style="width:225px;max-width:100%;border-radius:12px;border:2px solid var(--crimson);background:#fff;padding:6px;margin:0 auto 14px;display:block;" onerror="this.alt='khqr.png not found'">
+        <button type="button" id="start-payway-qr-btn" class="fire-btn btn-green" style="width:100%;justify-content:center;margin-bottom:8px;" onclick="startPayWayQrCountdown()">
+            💳 បង់ប្រាក់ ($5)
+        </button>
 
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <a href="https://t.me/nit999k" target="_blank" class="fire-btn btn-blue" style="text-decoration:none;">ផ្ញើវិក្កយបត្រ Telegram</a>
-            <button class="fire-btn btn-dark" onclick="document.getElementById('pay-modal').classList.add('hidden')">បិទផ្ទាំង</button>
+        <div id="payway-qr-stage" class="qr-countdown-box hidden">
+            <div id="payway-countdown-text" style="font-size:13px;font-weight:700;color:var(--accent-orange);">
+                កំពុងបង្កើត QR PayWay... សូមរង់ចាំ 15 វិនាទី
+            </div>
+            <div id="payway-qr-result" class="hidden">
+                <img id="payway-qr-img" src="" alt="PayWay QR" class="qr-generated-img">
+                <div style="margin-top:6px;">
+                    <a id="payway-direct-link" href="https://link.payway.com.kh/ABAPAY7O597264w" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-size:12.5px;font-weight:700;word-break:break-all;">
+                        បើក Link PayWay ផ្ទាល់ ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+            <a href="https://t.me/nit999k" target="_blank" rel="noopener noreferrer" class="fire-btn btn-blue btn-sm" style="text-decoration:none;">
+                💬 ឆាតទៅ Admin
+            </a>
+            <button type="button" class="fire-btn btn-dark btn-sm" onclick="closePayModal()">
+                បិទផ្ទាំង
+            </button>
         </div>
     </div>
 </div>
@@ -1511,6 +1562,11 @@
     let adminPostsList = [];
     let adminPostsListenerStarted = false;
 
+    let selectedPayPrice = 5;
+    let selectedPayQuota = 30;
+    let selectedPayUrl = "https://link.payway.com.kh/ABAPAY7O597264w";
+    let qrCountdownTimer = null;
+
     window.toggleCoolDrawer = function() {
         const drawer = document.getElementById("cool-palette-drawer");
         const arrow = document.getElementById("cool-arrow");
@@ -1558,6 +1614,13 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
         const savedTheme = localStorage.getItem("nit_dash_theme");
         if (savedTheme && savedTheme !== "crimson") {
             document.body.classList.add("theme-" + savedTheme);
@@ -1628,14 +1691,82 @@
         document.getElementById("info-modal").classList.remove("hidden");
     };
 
+    function resetPayCountdownState() {
+        if (qrCountdownTimer) {
+            clearInterval(qrCountdownTimer);
+            qrCountdownTimer = null;
+        }
+        document.getElementById("payway-qr-stage")?.classList.add("hidden");
+        document.getElementById("payway-qr-result")?.classList.add("hidden");
+        const payBtn = document.getElementById("start-payway-qr-btn");
+        if (payBtn) {
+            payBtn.disabled = false;
+            payBtn.innerText = `💳 បង់ប្រាក់ ($${selectedPayPrice})`;
+        }
+    }
+
     window.openPayModal = function() {
+        resetPayCountdownState();
         document.getElementById("pay-modal").classList.remove("hidden");
     };
 
-    window.selectPriceTier = function(price, quota, cardEl) {
-        document.querySelectorAll(".price-tier-card").forEach(c => c.classList.remove("selected"));
+    window.closePayModal = function() {
+        resetPayCountdownState();
+        document.getElementById("pay-modal").classList.add("hidden");
+    };
+
+    window.selectPriceTier = function(price, quota, paywayUrl, cardEl) {
+        selectedPayPrice = price;
+        selectedPayQuota = quota;
+        selectedPayUrl = paywayUrl;
+
+        document.querySelectorAll(".price-tier-pill").forEach(c => c.classList.remove("selected"));
         if (cardEl) cardEl.classList.add("selected");
-        document.getElementById("selected-tier-summary").innerText = `$${price} — បង្កើតបាន ${quota} ដង`;
+        document.getElementById("selected-tier-summary").innerText = `$${price} (${quota} ដង)`;
+        resetPayCountdownState();
+    };
+
+    window.startPayWayQrCountdown = function() {
+        resetPayCountdownState();
+        const stage = document.getElementById("payway-qr-stage");
+        const countdownText = document.getElementById("payway-countdown-text");
+        const qrResult = document.getElementById("payway-qr-result");
+        const qrImg = document.getElementById("payway-qr-img");
+        const directLink = document.getElementById("payway-direct-link");
+        const payBtn = document.getElementById("start-payway-qr-btn");
+
+        if (!stage || !countdownText || !qrResult || !qrImg || !directLink) return;
+
+        let secondsLeft = 15;
+        stage.classList.remove("hidden");
+        qrResult.classList.add("hidden");
+        countdownText.style.color = "var(--accent-orange)";
+        countdownText.innerText = `កំពុងបង្កើត QR PayWay ($${selectedPayPrice})... សូមរង់ចាំ ${secondsLeft} វិនាទី`;
+        if (payBtn) {
+            payBtn.disabled = true;
+            payBtn.innerText = `⏳ កំពុងបង្កើត QR (${secondsLeft}s)...`;
+        }
+
+        qrCountdownTimer = setInterval(() => {
+            secondsLeft -= 1;
+            if (secondsLeft > 0) {
+                countdownText.innerText = `កំពុងបង្កើត QR PayWay ($${selectedPayPrice})... សូមរង់ចាំ ${secondsLeft} វិនាទី`;
+                if (payBtn) payBtn.innerText = `⏳ កំពុងបង្កើត QR (${secondsLeft}s)...`;
+            } else {
+                clearInterval(qrCountdownTimer);
+                qrCountdownTimer = null;
+                countdownText.style.color = "var(--accent-green)";
+                countdownText.innerText = `QR PayWay សម្រាប់ $${selectedPayPrice} (${selectedPayQuota} ដង) រួចរាល់!`;
+                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(selectedPayUrl)}`;
+                directLink.href = selectedPayUrl;
+                directLink.innerText = `${selectedPayUrl} ↗`;
+                qrResult.classList.remove("hidden");
+                if (payBtn) {
+                    payBtn.disabled = false;
+                    payBtn.innerText = `🔄 បង្កើត QR ម្តងទៀត ($${selectedPayPrice})`;
+                }
+            }
+        }, 1000);
     };
 
     let isSignUpMode = false;
@@ -2565,27 +2696,37 @@ namespace NitSystemKeyAPI {
 
     window.speakKhmerMessage = function(khmerText) {
         try {
-            if (!("speechSynthesis" in window)) {
-                showToast("Browser មិនគាំទ្រការនិយាយសំឡេងទេ!", "warn");
-                return;
-            }
-            window.speechSynthesis.cancel();
             const cleanText = String(khmerText || "")
                 .replace(/<[^>]*>/g, " ")
                 .replace(/\s+/g, " ")
                 .trim();
             if (!cleanText) return;
 
+            if (!("speechSynthesis" in window)) {
+                showToast("សារខ្មែរ៖ " + cleanText, "ok");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
             const utter = new SpeechSynthesisUtterance(cleanText);
-            utter.lang = "km-KH";
-            utter.rate = 0.95;
+            utter.rate = 0.96;
             utter.pitch = 1.0;
             utter.volume = 1.0;
 
             const voices = window.speechSynthesis.getVoices();
             const kmVoice = voices.find(v => /^km/i.test(v.lang) || /khmer|cambodia/i.test(v.name));
-            if (kmVoice) utter.voice = kmVoice;
+            if (kmVoice) {
+                utter.lang = kmVoice.lang;
+                utter.voice = kmVoice;
+            } else {
+                utter.lang = "km-KH";
+                const fallbackVoice = voices.find(v => /th|vi|en/i.test(v.lang)) || voices[0];
+                if (fallbackVoice) utter.voice = fallbackVoice;
+            }
 
+            utter.onerror = () => {
+                showToast("បានបង្ហាញសារឆ្លើយតបជាភាសាខ្មែររួចរាល់", "ok");
+            };
             window.speechSynthesis.speak(utter);
         } catch (err) {
             console.warn("Khmer TTS notice:", err);
@@ -2631,26 +2772,25 @@ namespace NitSystemKeyAPI {
     function generateSmartAiResponse(userMsg, hasImage, fromVoice) {
         const q = (userMsg || "").toLowerCase();
         const buyKeywords = [
-            "ទិញ", "បង់លុយ", "បង់ប្រាក់", "តម្លៃ", "qr", "khqr", "ស្កេន",
+            "ទិញ", "បង់លុយ", "បង់ប្រាក់", "តម្លៃ", "qr", "khqr", "ស្កេន", "payway",
             "buy", "purchase", "price", "pay", "payment", "vip", "upgrade", "plan"
         ];
         const wantsToBuy = buyKeywords.some(k => q.includes(k));
 
         if (wantsToBuy) {
             return {
-                html: `បាទ/ចាស! តម្លៃកញ្ចប់របស់យើង៖ <strong>$5 = 30 ដង</strong>, <strong>$10 = 60 ដង</strong>, <strong>$20 = 120 ដង</strong>។ សូមស្កេន QR Code (<code>khqr.png</code>) ខាងក្រោមដើម្បីបង់ប្រាក់៖<br>
-                       <img src="khqr.png" alt="KHQR Payment" class="chat-qr-img" onerror="this.alt='khqr.png'">
+                html: `បាទ/ចាស! តម្លៃកញ្ចប់របស់យើង៖ <strong>$5 = 30 ដង</strong>, <strong>$10 = 60 ដង</strong>, <strong>$20 = 120 ដង</strong>។ សូមចុចប៊ូតុង <strong>Buy / Upgrade VIP</strong> ដើម្បីរើសតម្លៃ និងបង្កើត QR PayWay (រង់ចាំ ១៥ វិនាទី)៖<br>
                        <div style="margin-top:8px;font-size:12.5px;color:#7dd3fc;">
-                           បន្ទាប់ពីបង់ប្រាក់រួច សូមផ្ញើរូបភាពវិក្កយបត្រមកទីនេះ ឬផ្ញើទៅ Telegram: <a href="https://t.me/nit999k" target="_blank" style="color:#38bdf8;font-weight:700;">https://t.me/nit999k</a> ដើម្បីបើកគណនីជូនភ្លាម!
+                           បន្ទាប់ពីបង់ប្រាក់រួច សូមផ្ញើរូបភាពវិក្កយបត្រទៅ Telegram: <a href="https://t.me/nit999k" target="_blank" style="color:#38bdf8;font-weight:700;">https://t.me/nit999k</a> ដើម្បីបើកគណនីជូនភ្លាម!
                        </div>`,
-                khmerVoice: `តម្លៃកញ្ចប់របស់យើង ប្រាំដុល្លារបានសាមសិបដង ដប់ដុល្លារបានហុកសិបដង និងម្ភៃដុល្លារបានមួយរយម្ភៃដង។ សូមស្កេន QR ដើម្បីបង់ប្រាក់ ហើយផ្ញើវិក្កយបត្រទៅ Telegram nit999k។`
+                khmerVoice: `តម្លៃកញ្ចប់របស់យើង ប្រាំដុល្លារបានសាមសិបដង ដប់ដុល្លារបានហុកសិបដង និងម្ភៃដុល្លារបានមួយរយម្ភៃដង។ សូមចុចបង់ប្រាក់ដើម្បីបង្កើត QR PayWay ហើយផ្ញើវិក្កយបត្រទៅ Telegram nit999k។`
             };
         }
 
         if (hasImage) {
             return {
                 html: `ខ្ញុំបានទទួលរូបភាពរបស់អ្នករួចរាល់ហើយ! ✅<br>
-                       ប្រសិនបើជារូបភាព <strong>វិក្កយបត្របង់ប្រាក់ KHQR</strong> សូមផ្ញើបន្តទៅកាន់ Telegram របស់ Admin <strong><a href="https://t.me/nit999k" target="_blank" style="color:#38bdf8;">https://t.me/nit999k</a></strong> ដើម្បីពិនិត្យ និងបើកសិទ្ធិប្រើប្រាស់ជូនភ្លាមៗ។`,
+                       ប្រសិនបើជារូបភាព <strong>វិក្កយបត្របង់ប្រាក់ PayWay</strong> សូមផ្ញើបន្តទៅកាន់ Telegram របស់ Admin <strong><a href="https://t.me/nit999k" target="_blank" style="color:#38bdf8;">https://t.me/nit999k</a></strong> ដើម្បីពិនិត្យ និងបើកសិទ្ធិប្រើប្រាស់ជូនភ្លាមៗ។`,
                 khmerVoice: `ខ្ញុំបានទទួលរូបភាពរបស់អ្នករួចរាល់ហើយ។ បើជាវិក្កយបត្របង់ប្រាក់ សូមផ្ញើបន្តទៅ Telegram ដើម្បីបើកគណនីជូន។`
             };
         }
@@ -2682,7 +2822,7 @@ namespace NitSystemKeyAPI {
         return {
             html: `${fromVoice && userMsg ? `<div style="margin-bottom:6px;color:var(--accent-green);">🎤 អ្នកបាននិយាយ៖ "<strong>${userMsg}</strong>"</div>` : ""}
                    ខ្ញុំបានទទួលសារ៖ <em>"${userMsg}"</em> ហើយ។<br>
-                   អ្នកអាចសួរខ្ញុំអំពី <strong>របៀបបង្កើត Key</strong>, <strong>ការយក API</strong>, ឬវាយពាក្យ <strong>"ចង់ទិញ"</strong> ដើម្បីទទួលបាន QR បង់ប្រាក់ (<code>khqr.png</code>)!`,
+                   អ្នកអាចសួរខ្ញុំអំពី <strong>របៀបបង្កើត Key</strong>, <strong>ការយក API</strong>, ឬវាយពាក្យ <strong>"ចង់ទិញ"</strong> ដើម្បីទទួលបាន QR បង់ប្រាក់ PayWay!`,
             khmerVoice: `${repeatPrefix}ខ្ញុំបានទទួលសាររបស់អ្នកហើយ។ អ្នកអាចសួរអំពីការបង្កើត Key ការយក API ឬនិយាយថា ចង់ទិញ ដើម្បីទទួល QR បង់ប្រាក់។`
         };
     }
